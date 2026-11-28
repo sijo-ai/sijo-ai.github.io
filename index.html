@@ -1384,9 +1384,9 @@ const fb=[0,1].map(()=>{const t=texInit(SW,SH,fill);const f=gl.createFramebuffer
 let cur=0;
 const photo=texInit(1,1,new Uint8Array([10,10,10,255]));let iw=1440,ih=960;
 // hero photos: framing (scale, offset x, offset y) and figure position (x, y, half-width, half-height) per photo
-const BGS=[{src:'assets/bg.jpg?v=forest',co:[.96,0,-.2],pd:[.49,.25,.05,.12]},
- {src:'assets/bg-park.jpg?v=1',co:[.96,-.02,-.11],pd:[.52,.3,.08,.2]},
- {src:'assets/bg-door.jpg?v=1',co:[.96,.03,-.02],pd:[.55,.37,.1,.27]}];
+const BGS=[{src:'assets/hero-forest-wide.jpg?v=1',co:[1,0,0],pd:[.5,.23,.03,.11]},
+ {src:'assets/hero-park-wide.jpg?v=1',co:[.74,0,-.13],pd:[.5,.33,.05,.21]},
+ {src:'assets/hero-door-wide.jpg?v=1',co:[.74,.03,-.13],pd:[.52,.3,.07,.28]}];
 let bgi=0;try{bgi=Math.min(BGS.length-1,Math.max(0,+(localStorage.getItem('heroBg')||0)))}catch(e){}
 const loadBg=(i,cb)=>{const im=new Image();im.onload=()=>{iw=im.width;ih=im.height;gl.bindTexture(gl.TEXTURE_2D,photo);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);bgi=i;cb&&cb()};im.src=BGS[i].src};
 loadBg(bgi);
