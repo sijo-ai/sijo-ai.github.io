@@ -767,6 +767,27 @@ html.pv-on .cdot{background:#121212!important}html.pv-on .cring{border-color:rgb
 .aurora,.blobs,#liquid{display:none!important}
 html,body{background:#0b0b0c!important}
 .hero{overflow:hidden;background:#0b0b0c}
+/* ===== responsive QA pass (18 viewports) ===== */
+@media (max-width:819px){
+ .hnav{left:auto!important;right:var(--m)!important;top:var(--m)!important}
+ .hnav a{display:none!important}
+ .hnav .dots-btn{margin-left:0!important;width:46px!important;height:46px!important}
+ .brand{top:calc(var(--m) + 4px)!important}
+ .c-round{width:46px!important;height:46px!important}
+ .c-copy{display:none!important}
+ .pv-nav a,.pv-nav button:not(.pv-x){display:none!important}
+ .pv-head{padding-top:calc(var(--m) + 64px)!important}
+ .pv-grid{grid-template-columns:1fr!important;max-width:calc(100vw - 2*var(--m))!important}
+ .pv-in{padding-top:clamp(170px,24vh,210px)}
+}
+@media (max-height:520px) and (orientation:landscape){
+ .c-copy{display:none!important}
+ .chrome{bottom:12px!important}.agent-btn{bottom:12px!important}
+ .hero,.stage{min-height:0!important;height:100svh!important}
+ .pv-head{padding-top:calc(var(--m) + 30px)!important}.pv-title{font-size:clamp(28px,4vw,40px)!important}
+ .pv-in{padding-top:150px}
+}
+@media (min-width:1921px){:root{--ui:18px}.pv-grid{max-width:1400px!important}}
 </style>
 </head>
 <body>
@@ -1253,7 +1274,7 @@ const xt=texInit(1,1,new Uint8Array(4));const xc=document.createElement('canvas'
 const size=()=>{const d=Math.min(devicePixelRatio,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d};size();
 const drawText=()=>{xc.width=cv.width;xc.height=cv.height;const W=xc.width,H=xc.height,d=W/cv.clientWidth;xg.clearRect(0,0,W,H);xg.fillStyle='#fff';xg.textAlign='center';xg.textBaseline='alphabetic';
   // unseen-style stack: small upright label, italic display serif, big regular grotesk (tight tracking, overlapping lines)
-  const fs=Math.min(W*(cv.clientWidth<700?.14:.085),H*.17);const cy=H*.53;
+  const sh=cv.clientHeight<520,fs=Math.min(W*(cv.clientWidth<700?.14:.085),H*(sh?.2:.17));const cy=H*(sh?.47:.53);
   xg.font=`400 ${Math.round(Math.min(15,cv.clientWidth/80)*d)}px "acumin-pro", "Inter Tight", sans-serif`;xg.letterSpacing=`${(-.01*15*d).toFixed(2)}px`;xg.fillText('PRODUCT, UI/UX & AGENTIC AI DESIGNER',W/2,cy-fs*.95);
   // one line: italic display serif + tight regular grotesk on a shared baseline
   const fA=`italic 400 ${Math.round(fs*1.06)}px "kepler-std-display", "Instrument Serif", serif`,lsA=-fs*.03,fB=`400 ${Math.round(fs)}px "acumin-pro", "Inter Tight", sans-serif`,lsB=-fs*.06,gap=fs*.2;
@@ -1266,7 +1287,7 @@ const drawText=()=>{xc.width=cv.width;xc.height=cv.height;const W=xc.width,H=xc.
   xg.textAlign='center';
   xg.letterSpacing='0px';
   gl.bindTexture(gl.TEXTURE_2D,xt);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,xc)};
-const vwb=document.getElementById('viewWork');const placeVW=()=>{if(!vwb)return;const w=cv.clientWidth,h=cv.clientHeight,f=Math.min(w*(w<700?.14:.085),h*.17);vwb.style.top=(h*.53+f*.3)+'px';vwb.classList.add('on')};addEventListener('resize',placeVW);
+const vwb=document.getElementById('viewWork');const placeVW=()=>{if(!vwb)return;const w=cv.clientWidth,h=cv.clientHeight,sh=h<520,f=Math.min(w*(w<700?.14:.085),h*(sh?.2:.17));vwb.style.top=(h*(sh?.47:.53)+f*.3)+'px';vwb.classList.add('on')};addEventListener('resize',placeVW);placeVW();
 Promise.all([document.fonts.load('400 40px "acumin-pro"'),document.fonts.load('italic 400 40px "kepler-std-display"'),document.fonts.load('400 40px "Inter Tight"'),document.fonts.load('italic 40px "Instrument Serif"')]).finally(()=>{drawText();placeVW()});
 addEventListener('resize',()=>{size();drawText()});
 let spd=0,gm=[.5,.5],m=[.5,.5],sm=[.5,.5],mp=[.5,.5],pm=null,mv=[0,0],on=0;
