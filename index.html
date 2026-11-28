@@ -788,6 +788,121 @@ html,body{background:#0b0b0c!important}
  .pv-in{padding-top:150px}
 }
 @media (min-width:1921px){:root{--ui:18px}.pv-grid{max-width:1400px!important}}
+/* ===================== below-hero redesign (unseen system) ===================== */
+.sx{--paper:#ece9e4;--ink:#1b1b1b;--mute:#6f6b66;--line:rgba(27,27,27,.16);position:relative;z-index:6;background:var(--paper);color:var(--ink);border-radius:28px 28px 0 0;margin-top:-28px;font:400 var(--ui)/1.5 'acumin-pro','Inter Tight',sans-serif;letter-spacing:-.01em;overflow:clip}
+.sx em{font:italic 400 1.06em/1 'kepler-std-display','Instrument Serif',serif;letter-spacing:-.01em}
+.sx-sec{padding:clamp(90px,14vh,170px) var(--m) 0}
+.sx-lbl{display:flex;gap:14px;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.02em;border-top:1px solid var(--line);padding-top:14px;margin-bottom:clamp(28px,5vh,56px)}
+.sx-lbl-r{margin-left:auto}
+.sx-state{font:400 clamp(32px,4.6vw,80px)/1.06 'acumin-pro','Inter Tight',sans-serif;letter-spacing:-.04em;max-width:24ch;margin:0}
+.sx-h{font:400 clamp(40px,6.2vw,104px)/1 'acumin-pro','Inter Tight',sans-serif;letter-spacing:-.045em;margin:0 0 clamp(36px,6vh,72px)}
+.sx-big{font:400 clamp(46px,8.6vw,150px)/.98 'acumin-pro','Inter Tight',sans-serif;letter-spacing:-.05em;margin:0 0 clamp(40px,7vh,90px);max-width:12ch}
+.sx-sub{max-width:44ch;color:var(--mute);margin:-24px 0 clamp(36px,6vh,64px)}
+/* word reveal */
+[data-words] .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+[data-words] .w>span{display:inline-block;transform:translateY(108%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*35ms)}
+[data-words].in .w>span{transform:none}
+[data-rv]{opacity:0;transform:translateY(46px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1.2s cubic-bezier(.2,.8,.2,1)}
+[data-rv].in{opacity:1;transform:none}
+/* about */
+.sx-about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,110px);margin-top:clamp(50px,9vh,110px);align-items:end}
+.sx-photo{margin:0}.sx-ph-in{overflow:hidden;aspect-ratio:4/5;border-radius:4px;background:#d8d4ce}
+.sx-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05);transform:scale(1.15);transition:transform 1.8s cubic-bezier(.2,.8,.2,1),filter 1s}
+.sx-photo.in img{transform:scale(1)}.sx-photo:hover img{filter:grayscale(0)}
+.sx-photo figcaption{font-size:13px;color:var(--mute);margin-top:10px}
+.sx-bio p{font-size:clamp(17px,1.45vw,22px);line-height:1.45;max-width:36ch;margin:0 0 26px}
+.sx-pill{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border:1px solid var(--ink);border-radius:99px;color:var(--ink);text-decoration:none;font-size:14px;transition:background .4s,color .4s}
+.sx-pill:hover{background:var(--ink);color:var(--paper)}
+.sx-dot{width:7px;height:7px;border-radius:50%;background:#2fa65a;box-shadow:0 0 0 3px rgba(47,166,90,.2)}
+.sx-facts{display:grid;grid-template-columns:repeat(3,1fr);margin:clamp(40px,7vh,80px) 0 0;border-top:1px solid var(--line)}
+.sx-facts div{padding:16px 16px 0 0}.sx-facts div+div{padding-left:16px;border-left:1px solid var(--line)}
+.sx-facts dt{font:italic 400 clamp(24px,2.4vw,40px)/1.1 'kepler-std-display','Instrument Serif',serif}
+.sx-facts dd{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.sx-marq{margin:clamp(70px,12vh,140px) calc(-1*var(--m)) 0;overflow:hidden;border-block:1px solid var(--line);padding:clamp(14px,2.4vh,26px) 0}
+.sx-marq>div{display:flex;width:max-content;animation:sxm 42s linear infinite}
+.sx-marq span{font:italic 400 clamp(30px,4.4vw,74px)/1 'kepler-std-display','Instrument Serif',serif;white-space:pre;padding-right:.3em}
+@keyframes sxm{to{transform:translateX(-50%)}}
+/* mark */
+.sx-mk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,7vw,130px)}
+.sx-mk-stick{position:sticky;top:18vh;height:fit-content}
+.sx-mk-svg{width:min(100%,420px);display:block;margin:auto;color:var(--ink);overflow:visible}
+.sx-mk-svg [data-p]{transition:opacity .7s,stroke .7s,fill .7s}
+.sx-mk-svg.on [data-p]{opacity:.12}
+.sx-mk-svg.on-line [data-p=line],.sx-mk-svg.on-loop [data-p=loop],.sx-mk-svg.on-dot [data-p=dot],.sx-mk-svg.on-frame [data-p=frame]{opacity:1}
+.sx-mk-svg.on-loop [data-p=loop],.sx-mk-svg.on-dot [data-p=dot]{stroke:#e4572e;fill:none}.sx-mk-svg.on-dot [data-p=dot]{fill:#e4572e;stroke:none}
+.sx-mk-svg.on-frame .sx-corner{stroke:#e4572e}
+.sx-mk-svg [data-p=loop]{opacity:0}.sx-mk-svg.on-loop [data-p=line]{opacity:.35}
+.sx-mk-list{list-style:none;margin:0;padding:0}
+.sx-mk-i{padding:clamp(28px,7vh,80px) 0;border-top:1px solid var(--line);opacity:.28;transition:opacity .6s}
+.sx-mk-i.cur{opacity:1}
+.sx-mk-n{font-size:13px;color:var(--mute)}
+.sx-mk-i h3{font:400 clamp(26px,2.8vw,46px)/1.05 'acumin-pro','Inter Tight',sans-serif;letter-spacing:-.035em;margin:10px 0 14px}
+.sx-mk-i p{max-width:42ch;margin:0;font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:#3d3a37}
+/* work rows */
+.sx-rows{border-top:1px solid var(--ink)}
+.sx-row{border-bottom:1px solid var(--ink)}
+.sx-row-h{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:3.5em minmax(0,1fr) auto 4em 28px;align-items:baseline;gap:16px;padding:clamp(18px,3vh,30px) 0;cursor:pointer;transition:opacity .4s}
+.sx-rows:hover .sx-row-h{opacity:.35}.sx-rows .sx-row:hover .sx-row-h,.sx-row.open .sx-row-h{opacity:1}
+.sx-n{font-size:13px;color:var(--mute)}
+.sx-name{font:400 clamp(30px,4.6vw,78px)/1 'acumin-pro','Inter Tight',sans-serif;letter-spacing:-.045em;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.sx-row:hover .sx-name{transform:translateX(14px);font-family:'kepler-std-display','Instrument Serif',serif;font-style:italic;letter-spacing:-.02em}
+.sx-cat{font-size:14px;color:var(--mute)}.sx-yr{font-size:14px;text-align:right}
+.sx-plus{width:18px;height:18px;position:relative;justify-self:end;align-self:center}
+.sx-plus::before,.sx-plus::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:currentColor;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.sx-plus::after{transform:rotate(90deg)}.sx-row.open .sx-plus::after{transform:rotate(0)}
+.sx-row-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s cubic-bezier(.7,0,.2,1)}
+.sx-row.open .sx-row-b{grid-template-rows:1fr}
+.sx-row-b>.sx-row-in{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px)}
+.sx-row-in>div:last-child{padding:4px 0 clamp(24px,4vh,40px)}
+.sx-cov{position:relative;aspect-ratio:1.9;overflow:hidden;background:var(--c1);margin-bottom:clamp(24px,4vh,40px)}
+.sx-cov i{position:absolute;inset:-20%;background:radial-gradient(60% 55% at 30% 30%,var(--c2),transparent 70%),radial-gradient(50% 60% at 75% 70%,var(--c3),transparent 70%)}
+.sx-cov b{position:absolute;left:7%;bottom:8%;font:italic 400 clamp(26px,3.2vw,52px)/1 'kepler-std-display','Instrument Serif',serif;color:#fff}
+.sx-row-in h3{font:400 clamp(22px,2.2vw,34px)/1.12 'acumin-pro','Inter Tight',sans-serif;letter-spacing:-.03em;margin:0 0 12px;max-width:22ch}
+.sx-row-in p{margin:0 0 18px;color:#3d3a37;max-width:40ch}
+.sx-soon{font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;color:var(--mute)}
+.sx-prev{position:fixed;left:0;top:0;width:min(30vw,380px);aspect-ratio:1.4;pointer-events:none;z-index:40;overflow:hidden;border-radius:4px;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.sx-prev.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.sx-prev i{position:absolute;inset:-20%;background:radial-gradient(60% 55% at 30% 30%,var(--c2),transparent 70%),radial-gradient(50% 60% at 75% 70%,var(--c3),transparent 70%),var(--c1)}
+.sx-cta{display:inline-flex;gap:10px;margin-top:clamp(36px,6vh,64px);padding:12px 22px;border-radius:99px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:15px;transition:transform .4s}
+.sx-cta:hover{transform:scale(1.05)}
+/* approach */
+.sx-ap-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.sx-ap-i{padding:22px clamp(14px,1.6vw,26px) 10px 0}.sx-ap-i+.sx-ap-i{padding-left:clamp(14px,1.6vw,26px);border-left:1px solid var(--line)}
+.sx-ap-n{display:block;font:italic 400 clamp(48px,5vw,88px)/1 'kepler-std-display','Instrument Serif',serif;margin-bottom:clamp(30px,6vh,70px)}
+.sx-ap-i h3{font:400 clamp(20px,1.7vw,28px)/1.1 'acumin-pro','Inter Tight',sans-serif;letter-spacing:-.03em;margin:0 0 10px}
+.sx-ap-i p{margin:0 0 16px;color:#3d3a37;font-size:15px}
+.sx-ap-i small{font-size:12px;color:var(--mute)}
+.sx-ap-i:nth-child(2){transition-delay:.08s}.sx-ap-i:nth-child(3){transition-delay:.16s}.sx-ap-i:nth-child(4){transition-delay:.24s}
+/* contact / footer */
+.sx-foot{padding-bottom:calc(var(--m) + 84px);background:var(--paper)}
+.sx-reach{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:end;border-top:1px solid var(--ink);padding-top:22px}
+.sx-mail{display:grid;grid-template-columns:1fr auto;color:var(--ink);text-decoration:none}
+.sx-k{grid-column:1/-1;font-size:13px;color:var(--mute);margin-bottom:8px}
+.sx-v{font:italic 400 clamp(30px,4.4vw,76px)/1 'kepler-std-display','Instrument Serif',serif;letter-spacing:-.02em;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .7s cubic-bezier(.7,0,.2,1)}
+.sx-mail:hover .sx-v{background-size:100% 1.5px}
+.sx-go{font-size:clamp(24px,2.6vw,40px);align-self:end;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.sx-mail:hover .sx-go{transform:translate(6px,-6px)}
+.sx-links{display:flex;gap:28px;justify-content:flex-end}
+.sx-ul{color:var(--ink);text-decoration:none;background:linear-gradient(currentColor,currentColor) 100% 100%/0 1px no-repeat;transition:background-size .5s cubic-bezier(.7,0,.2,1)}
+.sx-ul:hover{background-size:100% 1px;background-position:0 100%}
+.sx-sign{display:flex;align-items:center;gap:clamp(14px,2vw,34px);margin:clamp(80px,14vh,170px) 0 clamp(26px,4vh,44px)}
+.sx-sign img{height:clamp(70px,13vw,230px);width:auto;filter:invert(1)}
+.sx-sign span{font:400 clamp(56px,13.4vw,250px)/.85 'acumin-pro','Inter Tight',sans-serif;letter-spacing:-.06em;white-space:nowrap}
+.sx-small{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
+/* responsive */
+@media (max-width:900px){.sx-about,.sx-mk{grid-template-columns:1fr}.sx-mk-stick{position:sticky;top:12px;z-index:2;background:var(--paper);padding:10px 0}.sx-mk-svg{width:min(42vw,170px)}
+ .sx-ap-list{grid-template-columns:1fr 1fr}.sx-ap-i:nth-child(3){padding-left:0;border-left:0}.sx-ap-i:nth-child(n+3){border-top:1px solid var(--line)}
+ .sx-reach{grid-template-columns:1fr}.sx-links{justify-content:flex-start}.sx-row-b>.sx-row-in{grid-template-columns:1fr}}
+@media (max-width:600px){.sx-row-h{grid-template-columns:2.4em minmax(0,1fr) 22px}.sx-cat,.sx-yr{display:none}.sx-ap-list{grid-template-columns:1fr}.sx-ap-i+.sx-ap-i{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+ .sx-facts{grid-template-columns:1fr}.sx-facts div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.sx-sign span{font-size:15vw}.sx-sign img{height:16vw}}
+@media (hover:none){.sx-prev{display:none}}
+/* floating hero controls adapt once the light sections take over */
+.chrome,.c-copy{transition:opacity .5s,transform .5s}
+html.sxon .chrome,html.sxon .c-copy{opacity:0;pointer-events:none;transform:translateY(12px)}
+html.sxon .hnav a,html.sxon .hnav a *{color:#1b1b1b!important}
+html.sxon .hnav a:hover{border-color:#1b1b1b!important}
+html.sxon .brand img{filter:invert(1)}
+html.sxon .dots-btn{background:#1b1b1b!important}html.sxon .dots-btn b{background:#ece9e4!important}
+@media (prefers-reduced-motion:reduce){[data-rv],[data-words] .w>span{transition:none!important;transform:none!important;opacity:1!important}.sx-marq>div{animation:none}}
 </style>
 </head>
 <body>
@@ -833,121 +948,76 @@ html,body{background:#0b0b0c!important}
  <div class="giant" id="giant"><span style="animation-delay:0.00s">S</span><span style="animation-delay:0.05s">i</span><span style="animation-delay:0.10s">j</span><span style="animation-delay:0.15s">o</span><span style="animation-delay:0.20s">&nbsp;</span><span style="animation-delay:0.25s">J</span><span style="animation-delay:0.30s">o</span><span style="animation-delay:0.35s">s</span><span style="animation-delay:0.40s">e</span><span style="animation-delay:0.45s">p</span><span style="animation-delay:0.50s">h</span></div>
  </div>
 </section>
-<div class="after-hero"><div class="wrap wide-wrap"><div class="layout"><main class="main-col">
-<section class="intro" id="about">
- <div class="sec-h reveal"><span>(01)</span><span>About</span></div>
- <div class="about-panel reveal">
-  <div class="ap-glow"></div>
-  <div class="ab-grid">
-   <div class="ab-left">
-    <h1>I design <em class="sf">AI products</em><br>people actually trust.</h1>
-    <p class="ab-copy">Product designer working across UI/UX and agentic AI. I turn complex, autonomous systems into calm interfaces, with clear plans, honest confidence and an undo button.</p>
-    <a class="pill-link" href="#contact"><i></i>Available for product design roles</a>
+<div class="sx" id="content">
+ <section class="sx-sec sx-intro" id="about">
+  <div class="sx-lbl" data-rv><span>(01)</span><span>About</span></div>
+  <h2 class="sx-state" data-words>I design AI products <em>people actually trust</em>: calm interfaces for autonomous systems, with clear plans, honest confidence and an undo button.</h2>
+  <div class="sx-about">
+   <figure class="sx-photo" data-rv><div class="sx-ph-in"><img src="assets/sijo.jpg" alt="Sijo Joseph smiling in a white T-shirt" loading="lazy"></div><figcaption>That’s me 👋</figcaption></figure>
+   <div class="sx-bio" data-rv>
+    <p>Product designer working across UI/UX and agentic AI. I turn complex, autonomous systems into interfaces people can read, steer and undo, grounded in Google PAIR, Microsoft HAX and real user testing.</p>
+    <a class="sx-pill" href="#contact"><span class="sx-dot"></span>Available for product design roles</a>
+    <dl class="sx-facts"><div><dt>04</dt><dd>AI case studies</dd></div><div><dt>Figma → Code</dt><dd>I prototype what I design</dd></div><div><dt>India</dt><dd>Open to remote</dd></div></dl>
    </div>
-   <figure class="me"><img src="assets/sijo.jpg" alt="Sijo Joseph smiling in a white T-shirt"><figcaption class="me-tag">That's me 👋</figcaption></figure>
   </div>
-  <div class="ap-stats">
-   <div><b>[X]+</b><span>Products designed</span></div>
-   <div><b>04</b><span>AI case studies</span></div>
-   <div><b>Figma→Code</b><span>I prototype what I design</span></div>
-   <div><b>India</b><span>Open to remote</span></div>
+  <div class="sx-marq" aria-label="Skills: Agentic AI UX, Product Design, Design Systems, Human-in-the-loop, Prototyping in code, User Research"><div aria-hidden="true"><span>Agentic AI UX ✦ Product Design ✦ Design Systems ✦ Human-in-the-loop ✦ Prototyping in code ✦ User Research ✦ Agentic AI UX ✦ Product Design ✦ Design Systems ✦ Human-in-the-loop ✦ Prototyping in code ✦ User Research ✦ </span><span>Agentic AI UX ✦ Product Design ✦ Design Systems ✦ Human-in-the-loop ✦ Prototyping in code ✦ User Research ✦ Agentic AI UX ✦ Product Design ✦ Design Systems ✦ Human-in-the-loop ✦ Prototyping in code ✦ User Research ✦ </span></div></div>
+ </section>
+
+ <section class="sx-sec sx-mark" id="mark">
+  <div class="sx-lbl" data-rv><span>(02)</span><span>The mark</span></div>
+  <div class="sx-mk">
+   <div class="sx-mk-stick"><svg class="sx-mk-svg" viewBox="14 4 272 362" role="img" aria-label="The sijo mark: a cursive ij drawn as one line across a frame">
+    <path data-p="frame" d="M30 350 V56 A36 36 0 0 1 66 20 H270 V350 Z" fill="none" stroke="currentColor" stroke-width="12"/>
+    <path data-p="frame" class="sx-corner" d="M30 92 V56 A36 36 0 0 1 66 20 H102" fill="none" stroke="currentColor" stroke-width="12"/>
+    <g transform="translate(0 -50)"><path data-p="line" d="M30 236 C70 236 100 224 112 192 C114 214 118 236 138 236 C160 236 186 210 202 180 C196 226 178 276 154 310 C142 328 112 334 116 314 C120 296 160 276 196 262 C226 252 250 240 270 228" fill="none" stroke="currentColor" stroke-width="17" stroke-linejoin="round"/>
+    <path data-p="loop" d="M178 276 C168 296 162 304 154 310 C142 328 112 334 116 314 C120 296 160 276 196 262" fill="none" stroke="currentColor" stroke-width="17" stroke-linejoin="round"/>
+    <circle data-p="dot" cx="157" cy="150" r="13" fill="currentColor"/></g></svg></div>
+   <ol class="sx-mk-list"><li class="sx-mk-i" data-part="line"><span class="sx-mk-n">01</span><h3>ij, the heart of Sijo</h3><p>The mark is only the two letters in the middle of my name, written by hand. I design from the inside out, from the core of a problem, and I want AI to still feel made by people.</p></li><li class="sx-mk-i" data-part="line"><span class="sx-mk-n">02</span><h3>One line, one journey</h3><p>The letters are a single unbroken stroke that enters the frame on the left and leaves on the right. That is a user journey: arrive, move through, leave having done what you came for. No breaks, no dead ends.</p></li><li class="sx-mk-i" data-part="line"><span class="sx-mk-n">03</span><h3>The horizon</h3><p>The line splits the frame in two. Above it is what people see and touch, the interface. Below it is what they don’t: the systems, data and agents. My work is the line where the two meet.</p></li><li class="sx-mk-i" data-part="loop"><span class="sx-mk-n">04</span><h3>The loop goes deeper</h3><p>The j dips below the horizon, loops, and comes back up to keep going. That is research: going beneath the surface to understand what’s really happening, then returning with a better answer.</p></li><li class="sx-mk-i" data-part="dot"><span class="sx-mk-n">05</span><h3>One shared dot</h3><p>The i and j share a single dot. One idea, two minds: a person and an AI working on the same thought, with the person still in charge. It also reads like a cursor, the smallest point on a screen.</p></li><li class="sx-mk-i" data-part="frame"><span class="sx-mk-n">06</span><h3>A frame with one soft corner</h3><p>The rectangle is the screen I design within. Only one corner is rounded: structure and systems, with one deliberately human edge. Calm, honest and in your control.</p></li></ol>
   </div>
- </div>
-</section>
-<div class="marquee" aria-hidden="true"><div><span>Agentic AI UX</span><span class='st'>✦</span><span>Product Design</span><span class='st'>✦</span><span>Design Systems</span><span class='st'>✦</span><span>Human-in-the-loop</span><span class='st'>✦</span><span>Prototyping in code</span><span class='st'>✦</span><span>User Research</span><span class='st'>✦</span><span>Agentic AI UX</span><span class='st'>✦</span><span>Product Design</span><span class='st'>✦</span><span>Design Systems</span><span class='st'>✦</span><span>Human-in-the-loop</span><span class='st'>✦</span><span>Prototyping in code</span><span class='st'>✦</span><span>User Research</span><span class='st'>✦</span></div></div>
+ </section>
 
-<section id="work">
- <div class="sec-h reveal"><span>(02)</span><span>Selected work</span><span class="r">2025 — 2026</span></div>
- <h2 class="reveal">Problems I've <em class="sf">solved.</em></h2>
- <div class="filters reveal" role="group" aria-label="Filter projects"><button class="on roll" data-f="all"><span data-t="All">All</span></button><button class="roll" data-f="ai"><span data-t="Agentic AI">Agentic AI</span></button><button class="roll" data-f="fin"><span data-t="Fintech">Fintech</span></button><button class="roll" data-f="mob"><span data-t="Mobile">Mobile</span></button><button class="roll" data-f="ops"><span data-t="Ops">Ops</span></button><div class="view-tg" role="group" aria-label="View"><button class="on" data-v="grid">Grid</button><button data-v="list">List</button></div></div>
- <div class="plist" id="plist"><a class="prow" href="#" data-tags="ai" data-g="lime"><span class="pn">01</span><span class="pt"><span>Sijo Agent</span><span class="b">Sijo Agent</span></span><span class="pd">Agentic AI</span><span class="py">2026</span></a><a class="prow" href="#" data-tags="ai fin" data-g="teal"><span class="pn">02</span><span class="pt"><span>AI Payments</span><span class="b">AI Payments</span></span><span class="pd">Fintech · AI</span><span class="py">2025</span></a><a class="prow" href="#" data-tags="mob" data-g="orange"><span class="pn">03</span><span class="pt"><span>Mobile App</span><span class="b">Mobile App</span></span><span class="pd">Mobile · Research</span><span class="py">2025</span></a><a class="prow" href="#" data-tags="ops" data-g="violet"><span class="pn">04</span><span class="pt"><span>Floor Pilot</span><span class="b">Floor Pilot</span></span><span class="pd">Ops · AI copilot</span><span class="py">2025</span></a></div><div class="pprev" id="pprev"><i></i></div>
- <div class="bento">
-  <a data-tags="ai" class="cs reveal big lime" href="#">
-   <div class="art"><span class="glowfx"></span><div class="mock"><div class="bar"><i></i><i></i><i></i></div><div class="ln w70"></div><div class="ln w45"></div><div class="row"><div class="blk"></div><div class="blk"></div></div><div class="pill">Approve plan ✓</div></div><span class="go" aria-hidden="true">↗</span><span class="name">Sijo Agent</span></div>
-   <div class="cs-body">
-    <div class="cs-meta"><span>01</span><span>Agentic AI</span><span>2026</span></div>
-    <h3>From “what is it doing?” to an agent you can steer</h3><p>Plan previews, approval checkpoints and one-tap undo keep people in control of an autonomous assistant.</p>
-    <div class="stats"><div><b>+X%</b><span>task success</span></div><div><b>−X%</b><span>abandoned runs</span></div><div><b>X/5</b><span>trust score</span></div></div>
-    <span class="cs-cta">Read case study</span>
-   </div>
-  </a>
-  <a data-tags="ai fin" class="cs reveal  teal" href="#">
-   <div class="art"><span class="glowfx"></span><div class="mock"><div class="bar"><i></i><i></i><i></i></div><div class="ln w70"></div><div class="ln w45"></div><div class="row"><div class="blk"></div><div class="blk"></div></div><div class="pill">Pay securely</div></div><span class="go" aria-hidden="true">↗</span><span class="name">Razorpay × AI</span></div>
-   <div class="cs-body">
-    <div class="cs-meta"><span>02</span><span>Fintech · AI</span><span>2025</span></div>
-    <h3>Making AI payments feel safe, not scary</h3><p>Cutting checkout and support friction for Razorpay and Cleartrip without losing trust.</p>
-    <div class="stats"><div><b>X</b><span>steps removed</span></div><div><b>X</b><span>users tested</span></div></div>
-    <span class="cs-cta">Read case study</span>
-   </div>
-  </a>
-  <a data-tags="mob" class="cs reveal  orange" href="#">
-   <div class="art"><span class="glowfx"></span><div class="mock"><div class="bar"><i></i><i></i><i></i></div><div class="ln w70"></div><div class="ln w45"></div><div class="row"><div class="blk"></div><div class="blk"></div></div><div class="pill">Add to cubby</div></div><span class="go" aria-hidden="true">↗</span><span class="name">Cubby</span></div>
-   <div class="cs-body">
-    <div class="cs-meta"><span>03</span><span>Mobile · Systems</span><span>2025</span></div>
-    <h3>From research to a shipped app</h3><p>Interviews, flows, a reusable design system and a hi-fi prototype.</p>
-    <div class="stats"><div><b>X</b><span>interviews</span></div><div><b>X</b><span>components</span></div></div>
-    <span class="cs-cta">Read case study</span>
-   </div>
-  </a>
-  <a data-tags="ai ops" class="cs reveal wide ink" href="#">
-   <div class="art"><span class="glowfx"></span><div class="mock"><div class="bar"><i></i><i></i><i></i></div><div class="ln w70"></div><div class="ln w45"></div><div class="row"><div class="blk"></div><div class="blk"></div></div><div class="pill">Suggestion ready</div></div><span class="go" aria-hidden="true">↗</span><span class="name">Floor Pilot</span></div>
-   <div class="cs-body">
-    <div class="cs-meta"><span>04</span><span>AI copilot · Ops</span><span>2026</span></div>
-    <h3>A copilot that turns floor chaos into decisions</h3><p>AI suggests, people decide. A calmer tool for operations teams.</p>
-    <div class="stats"><div><b>−X min</b><span>per decision</span></div></div>
-    <span class="cs-cta">Coming soon</span>
-   </div>
-  </a>
- </div>
-</section>
-
-<section id="edge">
- <div class="sec-h reveal"><span>(03)</span><span>Approach</span></div>
- <div class="approach-panel reveal">
-  <div class="ap-glow"></div>
-  <div class="apx-head"><h2>How I design for <em class="sf">AI.</em></h2><p>Four principles I bring to every agentic product, grounded in Google PAIR, Microsoft HAX and shapeof.ai patterns.</p></div>
-  <div class="apx-grid">
-  <article class="ap-card reveal"><div class="ap-txt"><span class="ap-num">01</span><h4>Show the plan</h4><p>Agents reveal what they'll do before they do it, so people can correct course early.</p><span class="ap-tag">Plan previews · Step lists</span></div></article>
-  <article class="ap-card reveal"><div class="ap-txt"><span class="ap-num">02</span><h4>Honest, not magic</h4><p>Confidence cues, sources and reversible actions. Trust is designed, not assumed.</p><span class="ap-tag">Confidence · Sources</span></div></article>
-  <article class="ap-card reveal"><div class="ap-txt"><span class="ap-num">03</span><h4>Design the failures</h4><p>Errors, uncertainty and handoffs get as much craft as the happy path.</p><span class="ap-tag">Recovery · Handoffs</span></div></article>
-  <article class="ap-card reveal"><div class="ap-txt"><span class="ap-num">04</span><h4>Ship to learn</h4><p>I prototype in code with AI tools and test with real users, fast.</p><span class="ap-tag">Prototypes · Testing</span></div></article>
+ <section class="sx-sec sx-work" id="work">
+  <div class="sx-lbl" data-rv><span>(03)</span><span>Selected work</span><span class="sx-lbl-r">2025 — 2026</span></div>
+  <h2 class="sx-h" data-words>Problems I’ve <em>solved.</em></h2>
+  <div class="sx-rows">
+   <article class="sx-row" data-i="0" style="--c1:#16301f;--c2:#b8e35a;--c3:#2f6b4f">
+    <button class="sx-row-h" aria-expanded="false"><span class="sx-n">01</span><span class="sx-name">Sijo Agent</span><span class="sx-cat">Agentic AI</span><span class="sx-yr">2026</span><span class="sx-plus" aria-hidden="true"></span></button>
+    <div class="sx-row-b"><div class="sx-row-in"><div class="sx-cov" aria-hidden="true"><i></i><b>Sijo Agent</b></div><div><h3>From “what is it doing?” to an agent you can steer</h3><p>Plan previews, approval checkpoints and one-tap undo keep people in control of an autonomous assistant.</p><span class="sx-soon">Case study</span></div></div></div>
+   </article>
+   <article class="sx-row" data-i="1" style="--c1:#0f2a2e;--c2:#3fc1c9;--c3:#1d5c7a">
+    <button class="sx-row-h" aria-expanded="false"><span class="sx-n">02</span><span class="sx-name">AI Payments</span><span class="sx-cat">Fintech · AI</span><span class="sx-yr">2025</span><span class="sx-plus" aria-hidden="true"></span></button>
+    <div class="sx-row-b"><div class="sx-row-in"><div class="sx-cov" aria-hidden="true"><i></i><b>AI Payments</b></div><div><h3>Making AI payments feel safe, not scary</h3><p>Cutting checkout and support friction for Razorpay and Cleartrip without losing trust.</p><span class="sx-soon">Case study</span></div></div></div>
+   </article>
+   <article class="sx-row" data-i="2" style="--c1:#33180c;--c2:#ff8a3d;--c3:#a8431b">
+    <button class="sx-row-h" aria-expanded="false"><span class="sx-n">03</span><span class="sx-name">Mobile App</span><span class="sx-cat">Mobile · Research</span><span class="sx-yr">2025</span><span class="sx-plus" aria-hidden="true"></span></button>
+    <div class="sx-row-b"><div class="sx-row-in"><div class="sx-cov" aria-hidden="true"><i></i><b>Mobile App</b></div><div><h3>From research to a shipped app</h3><p>Interviews, flows, a reusable design system and a hi-fi prototype.</p><span class="sx-soon">Case study</span></div></div></div>
+   </article>
+   <article class="sx-row" data-i="3" style="--c1:#1d1630;--c2:#a78bfa;--c3:#4b3a8c">
+    <button class="sx-row-h" aria-expanded="false"><span class="sx-n">04</span><span class="sx-name">Floor Pilot</span><span class="sx-cat">Ops · AI copilot</span><span class="sx-yr">2026</span><span class="sx-plus" aria-hidden="true"></span></button>
+    <div class="sx-row-b"><div class="sx-row-in"><div class="sx-cov" aria-hidden="true"><i></i><b>Floor Pilot</b></div><div><h3>A copilot that turns floor chaos into decisions</h3><p>AI suggests, people decide. A calmer tool for operations teams.</p><span class="sx-soon">Coming soon</span></div></div></div>
+   </article>
   </div>
- </div>
-</section>
+  <a class="sx-cta" href="#projects" data-pv-open data-rv>View all projects <span>↘</span></a>
+ </section>
 
-<section class="quote reveal">
- <span class="qm">“</span>
- <blockquote>[Add a short testimonial from a mentor, teammate or client about working with you.]</blockquote>
- <cite><i></i><span><b>[Name]</b>[Role, Company]</span></cite>
-</section>
+ <section class="sx-sec sx-ap" id="edge">
+  <div class="sx-lbl" data-rv><span>(04)</span><span>Approach</span></div>
+  <h2 class="sx-h" data-words>How I design <em>for AI.</em></h2>
+  <p class="sx-sub" data-rv>Four principles I bring to every agentic product, grounded in Google PAIR, Microsoft HAX and shapeof.ai patterns.</p>
+  <ol class="sx-ap-list"><li class="sx-ap-i" data-rv><span class="sx-ap-n">01</span><h3>Show the plan</h3><p>Agents reveal what they’ll do before they do it, so people can correct course early.</p><small>Plan previews · Step lists</small></li><li class="sx-ap-i" data-rv><span class="sx-ap-n">02</span><h3>Honest, not magic</h3><p>Confidence cues, sources and reversible actions. Trust is designed, not assumed.</p><small>Confidence · Sources</small></li><li class="sx-ap-i" data-rv><span class="sx-ap-n">03</span><h3>Design the failures</h3><p>Errors, uncertainty and handoffs get as much craft as the happy path.</p><small>Recovery · Handoffs</small></li><li class="sx-ap-i" data-rv><span class="sx-ap-n">04</span><h3>Ship to learn</h3><p>I prototype in code with AI tools and test with real users, fast.</p><small>Prototypes · Testing</small></li></ol>
+ </section>
 
-<footer id="contact">
- <div class="sec-h"><span>(04)</span><span>Contact</span></div>
- <h2 class="big-cta">Let's build something people <em class="sf">trust.</em></h2>
- <p class="hello-sub">I look forward to hearing from you.</p>
- <div class="hello-grid">
-  <a class="hello-card" href="mailto:you@example.com?subject=Role%20opportunity"><span class="hc-k">Roles &amp; hiring</span><span class="hc-v">you@example.com</span><span class="hc-go">↗</span></a>
-  <a class="hello-card" href="mailto:you@example.com?subject=Hello"><span class="hc-k">Just say hi</span><span class="hc-v">Coffee, collabs, ideas</span><span class="hc-go">↗</span></a>
- </div>
- <div class="contact"><a href="#" class="roll"><span data-t="LinkedIn ↗">LinkedIn ↗</span></a><a href="#" class="roll"><span data-t="Resume ↓">Resume ↓</span></a></div>
- <div class="foot-name" aria-hidden="true">Sijo Joseph</div>
- <div class="small"><span>© 2026 Sijo Joseph</span><span>Designed and built by me</span><a href="#top">Back to top ↑</a></div>
-</footer>
-</main>
-<aside class="side">
- <div class="side-in">
-  <p class="hello"><img class="av" src="assets/sijo-avatar.jpg" alt="">Hi, I'm Sijo ✦</p>
-  <p class="side-txt">I design AI products that feel calm, honest and in your control. Agents, copilots and the interfaces around them.</p>
-  <nav class="side-nav">
-   <a href="#about" data-s="about"><span>About</span><em>01</em></a>
-   <a href="#work" data-s="work"><span>Selected work</span><em>(4)</em></a>
-   <a href="#edge" data-s="edge"><span>Approach</span><em>(4)</em></a>
-   <a href="#contact" data-s="contact"><span>Contact</span><em>↗</em></a>
-  </nav>
-  <div class="side-cta"><p><b>Ready to build?</b>Open to product, UI/UX and AI design roles.</p><a href="mailto:you@example.com">Let's talk</a></div>
- </div>
-</aside>
-</div></div></div>
+ <footer class="sx-sec sx-foot" id="contact">
+  <div class="sx-lbl" data-rv><span>(05)</span><span>Contact</span></div>
+  <h2 class="sx-big" data-words>Let’s build something people <em>trust.</em></h2>
+  <div class="sx-reach" data-rv>
+   <a class="sx-mail" href="mailto:you@example.com?subject=Hello%20Sijo"><span class="sx-k">Roles, collabs or just hi</span><span class="sx-v">you@example.com</span><span class="sx-go">↗</span></a>
+   <div class="sx-links"><a href="#" class="sx-ul">LinkedIn ↗</a><a href="#" class="sx-ul">Resume ↓</a></div>
+  </div>
+  <div class="sx-sign" aria-hidden="true"><img src="assets/sijo-mark.svg" alt=""><span>Sijo Joseph</span></div>
+  <div class="sx-small"><span>© 2026 Sijo Joseph</span><span>Designed and built by me</span><a href="#top" class="sx-ul">Back to top ↑</a></div>
+ </footer>
+</div>
 <script>
 (()=>{const c=document.getElementById('fx'),x=c.getContext('2d');let w,h,t=0;
 const R=()=>{const d=devicePixelRatio||1;w=c.width=c.offsetWidth*d;h=c.height=c.offsetHeight*d};addEventListener('resize',R);R();
@@ -1364,10 +1434,30 @@ const cards=[...pv.querySelectorAll('.pv-card')];
   w.style.filter=k>.3?`drop-shadow(${k.toFixed(1)}px 0 0 rgba(255,0,70,.45)) drop-shadow(${(-k).toFixed(1)}px 0 0 rgba(0,110,255,.45))`:'';
   c.querySelector('.pv-cover').style.setProperty('--py',((r.top+r.height/2-H/2)*-.08).toFixed(1)+'px')})})();
 pv.querySelectorAll('[data-pv-close]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();close(b.dataset.go)}));
-pv.querySelectorAll('.pv-card').forEach(c=>c.addEventListener('click',e=>{e.preventDefault();const cs=document.querySelectorAll('#work .cs')[+c.dataset.i];close(null);cs&&setTimeout(()=>cs.scrollIntoView({block:'center'}),60)}));
+pv.querySelectorAll('.pv-card').forEach(c=>c.addEventListener('click',e=>{e.preventDefault();close(null);setTimeout(()=>window.__openRow&&window.__openRow(+c.dataset.i),80)}));
 pv.querySelectorAll('.pv-filters button').forEach(b=>b.addEventListener('click',()=>{pv.querySelectorAll('.pv-filters button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;pv.querySelectorAll('.pv-card').forEach(c=>c.classList.toggle('hide',f!=='all'&&!c.dataset.tags.split(' ').includes(f)))}));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&pv.classList.contains('open'))close()});
 addEventListener('popstate',()=>{if(location.hash==='#projects')open(null,false);else if(pv.classList.contains('open'))close(null,false)});
 if(location.hash==='#projects')requestAnimationFrame(()=>open(null,false));})();</script>
+<script>(()=>{const R=document.querySelector('.sx');if(!R)return;
+const hero=document.querySelector('.hero'),tg=()=>document.documentElement.classList.toggle('sxon',scrollY>(hero?hero.offsetHeight:innerHeight)*.72);addEventListener('scroll',tg,{passive:true});tg();
+// split headings into words for the rise-in
+R.querySelectorAll('[data-words]').forEach(h=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const w=document.createElement('span');w.className='w';const s=document.createElement('span');s.textContent=t;s.style.setProperty('--i',i++);w.append(s);f.append(w)});c.replaceWith(f)}else walk(c)})};walk(h)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+R.querySelectorAll('[data-rv],[data-words],.sx-photo').forEach(el=>io.observe(el));
+// the mark: highlight the part that matches the paragraph in view
+const svg=R.querySelector('.sx-mk-svg'),items=[...R.querySelectorAll('.sx-mk-i')];
+const mo=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;items.forEach(x=>x.classList.toggle('cur',x===e.target));svg.setAttribute('class','sx-mk-svg on on-'+e.target.dataset.part)}),{rootMargin:'-45% 0px -45% 0px'});
+items.forEach(x=>mo.observe(x));
+new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting){svg.setAttribute('class','sx-mk-svg');items.forEach(x=>x.classList.remove('cur'))}})).observe(R.querySelector('.sx-mk'));
+// work rows: accordion + floating preview that trails the cursor
+const rows=[...R.querySelectorAll('.sx-row')];
+rows.forEach(r=>r.querySelector('.sx-row-h').addEventListener('click',()=>{const o=!r.classList.contains('open');rows.forEach(x=>{x.classList.remove('open');x.querySelector('.sx-row-h').setAttribute('aria-expanded','false')});if(o){r.classList.add('open');r.querySelector('.sx-row-h').setAttribute('aria-expanded','true')}}));
+window.__openRow=i=>{const r=rows[i];if(!r)return;if(!r.classList.contains('open'))r.querySelector('.sx-row-h').click();setTimeout(()=>{(window.__lenis?window.__lenis.scrollTo(r,{offset:-80}):r.scrollIntoView({block:'start'}))},80)};
+const pv=document.createElement('div');pv.className='sx-prev';pv.innerHTML='<i></i>';document.body.append(pv);let x=0,y=0,px=0,py=0,act=false;
+addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY},{passive:true});
+rows.forEach(r=>{const h=r.querySelector('.sx-row-h');h.addEventListener('pointerenter',()=>{if(r.classList.contains('open'))return;['--c1','--c2','--c3'].forEach(k=>pv.style.setProperty(k,r.style.getPropertyValue(k)));pv.classList.add('on');act=true});h.addEventListener('pointerleave',()=>{pv.classList.remove('on');act=false});h.addEventListener('click',()=>{pv.classList.remove('on')})});
+(function f(){requestAnimationFrame(f);px+=(x-px)*.12;py+=(y-py)*.12;if(act||pv.classList.contains('on'))pv.style.left=px+'px',pv.style.top=py+'px'})();
+})();</script>
 </body>
 </html>
