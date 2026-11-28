@@ -1084,13 +1084,44 @@ html.sxon .chrome,html.sxon .c-copy{opacity:0;pointer-events:none;transform:tran
 @keyframes skm{to{transform:translateX(-50%)}}
 @media (max-width:900px){.ab-photo,.ab-bio{grid-column:1/-1!important}.ab-bio{max-width:none}}
 @media (prefers-reduced-motion:reduce){.sk-track{animation:none}}
+
+/* ===== v6: hero nav colour + dots size, agent UI ===== */
+.hnav a{color:#fff!important;opacity:1!important}
+.hnav .dots-btn{width:40px!important;height:40px!important;margin-left:10px!important;background:#fff!important}
+.hnav .dots-btn b{width:3.5px!important;height:3.5px!important}
+@media (max-width:780px){.hnav .dots-btn{width:38px!important;height:38px!important}}
+.agent header{display:flex;align-items:center;gap:10px}
+.agent header>span{flex:1}
+.agent header small{display:flex!important;align-items:center;gap:6px;margin-top:2px}
+.ag-live{width:6px;height:6px;border-radius:50%;background:#5bd37e;box-shadow:0 0 0 3px rgba(91,211,126,.15);flex:none}
+.agent .ag-ic{background:transparent;border:1px solid rgba(236,235,232,.2);color:#ecebe8;width:30px;height:30px;border-radius:50%;cursor:pointer;font:400 14px/1 'acumin-pro','Inter Tight',sans-serif;transition:background .3s,color .3s}
+.agent .ag-ic:hover{background:#ecebe8;color:#0c0c0d}
+.agent .msg.bot{white-space:pre-line;border-left:0!important;padding:0!important;color:#dcdad6!important;max-width:100%!important}
+.agent .msg.bot>span:first-child{display:block}
+.ag-can{display:grid;gap:6px;margin-top:14px;padding:14px;border:1px solid rgba(236,235,232,.1);border-radius:12px;background:#151516;white-space:normal}
+.ag-can b{font-weight:400;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8d8b87;margin-top:4px}.ag-can b:first-child{margin-top:0}
+.ag-can span{font-size:13px;color:#cfcdc9;padding-left:14px;position:relative}.ag-can span::before{content:"";position:absolute;left:2px;top:.6em;width:5px;height:5px;border-radius:50%;background:#5e5c59}
+.ag-can b:first-child~span:not(:last-child)::before{background:#ecebe8}
+.ag-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;white-space:normal}
+.ag-acts button{border:0;background:#ecebe8;color:#0c0c0d;border-radius:99px;padding:7px 13px;font:400 12.5px/1 'acumin-pro','Inter Tight',sans-serif;cursor:pointer;transition:background .3s}
+.ag-acts button:hover{background:#fff}
+.ag-meta{margin-top:10px;font-size:11px;letter-spacing:.02em;color:#7c7a76;white-space:normal}
+.ag-conf.low{color:#e4a05a}
+.ag-fb{display:flex;gap:4px;margin-top:6px;opacity:0;transition:opacity .3s;white-space:normal}
+.msg.bot:hover .ag-fb,.msg.bot:last-child .ag-fb{opacity:1}
+.ag-fb button{background:transparent;border:1px solid rgba(236,235,232,.12);border-radius:8px;padding:3px 7px;font-size:11px;cursor:pointer;filter:grayscale(1);opacity:.7}.ag-fb button:hover{opacity:1;filter:none}
+.ag-fb span{font-size:11px;color:#8d8b87}
+.agent .msg.me{background:#232325!important;color:#ecebe8!important;border:1px solid rgba(236,235,232,.08)}
+.agent form{margin:0 12px 10px;border:1px solid rgba(236,235,232,.14)!important;border-radius:99px;padding:5px 5px 5px 16px!important;transition:border-color .3s}
+.agent form:focus-within{border-color:rgba(236,235,232,.45)!important}
+.agent form button{width:32px!important;height:32px!important}
+.agent .sugg button{border-radius:99px!important}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liq"><feTurbulence id="liqT" type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="3"/><feDisplacementMap id="liqD" in="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div class="chrome" aria-label="Quick controls">
  <button class="c-round" id="motionBtn" aria-pressed="false" title="Pause motion"><span class="bars"><i></i><i></i><i></i></span></button>
- <a class="c-pill roll" href="#projects" data-pv-open><span data-t="Selected work '26">Selected work '26</span></a>
 </div>
 <div class="c-copy" aria-hidden="true">©2026</div>
 
@@ -1236,35 +1267,75 @@ addEventListener('pointermove',e=>{L.forEach(sp=>{const r=sp.getBoundingClientRe
 </script>
 <button class="agent-btn" id="agentBtn" aria-expanded="false" aria-controls="agent"><video class="orbv" autoplay muted loop playsinline poster="assets/orb.png" aria-hidden="true"><source src="assets/orb.mov" type='video/mp4; codecs="hvc1"'><source src="assets/orb.webm" type="video/webm"></video><span>Ask Sijo Agent<small>my AI assistant</small></span><span class="live"></span></button>
 <section class="agent" id="agent" role="dialog" aria-label="Sijo Agent">
- <header><video class="orbv" autoplay muted loop playsinline poster="assets/orb.png" aria-hidden="true"><source src="assets/orb.mov" type='video/mp4; codecs="hvc1"'><source src="assets/orb.webm" type="video/webm"></video><span>Sijo Agent<small>Answers about Sijo's work</small></span><button id="agentX" aria-label="Close">✕</button></header>
+ <header><video class="orbv" autoplay muted loop playsinline poster="assets/orb.png" aria-hidden="true"><source src="assets/orb.mov" type='video/mp4; codecs="hvc1"'><source src="assets/orb.webm" type="video/webm"></video><span>Sijo Agent<small><i class="ag-live"></i>Answers from this portfolio</small></span><button id="agentR" class="ag-ic" type="button" aria-label="Start over" title="Start over">↺</button><button id="agentX" aria-label="Close">✕</button></header>
  <div class="msgs" id="msgs" aria-live="polite"></div>
  <div class="sugg" id="sugg"></div>
- <form id="agentF"><input id="agentI" placeholder="Ask about my work, skills, availability…" autocomplete="off"><button>Send</button></form>
- <div class="note">Scripted demo · replies may be imperfect</div>
+ <form id="agentF"><input id="agentI" placeholder="Ask about projects, process, availability…" autocomplete="off" aria-label="Ask Sijo Agent"><button aria-label="Send">↑</button></form>
+ <div class="note">Scripted agent · it only knows what's on this site</div>
 </section>
 <script>
 (()=>{const btn=agentBtn,box=agent,M=msgs,S=sugg;
-const KB=[
- [/hi|hello|hey/,"Hey! 👋 I'm Sijo's agent. Ask me about his work, how he designs for AI, or how to reach him."],
- [/who|about|sijo/,"Sijo is a product designer working across UI/UX and agentic AI. He turns complex autonomous systems into calm interfaces with clear plans, honest confidence and an undo button."],
- [/work|project|case|portfolio/,"Four case studies: Sijo Agent (agentic AI), Razorpay × AI (fintech), Cubby (mobile app + design system) and Floor Pilot (ops copilot). Want me to take you to them?"],
- [/ai|agent|agentic|trust/,"His AI design principles: show the plan before acting, be honest not magic, design the failure states, and ship to learn. He grounds work in Google PAIR, Microsoft HAX and shapeof.ai patterns."],
- [/skill|tool|figma|code/,"Figma, prototyping in code with AI tools, design systems, user research and interaction design."],
- [/hire|available|role|job|open/,"Yes — Sijo is open to product design, UI/UX and AI product design roles, remote or in India."],
- [/contact|email|reach|linkedin|resume/,"Best way: the Email or LinkedIn buttons at the bottom of the page. I can scroll you there."],
-];
+const EMAIL=(document.querySelector('.sx-mail .sx-v')||{}).textContent||'';
+const go=id=>{const el=document.getElementById(id);el&&el.scrollIntoView({behavior:'smooth',block:'start'})};
+const openRow=i=>{go('work');setTimeout(()=>{window.__openRow?window.__openRow(i):document.querySelectorAll('.sx-row-h')[i]?.click()},700)};
+// ---- knowledge: only facts that appear on the site ----
+const P=[
+ {k:['sijo agent','agent project','steer','approval','undo'],n:'Sijo Agent',t:'Agentic AI · 2026',d:'From “what is it doing?” to an agent you can steer. Plan previews, approval checkpoints and one-tap undo keep people in control of an autonomous assistant.'},
+ {k:['payment','payments','razorpay','cleartrip','fintech','checkout'],n:'AI Payments',t:'Fintech · AI · 2025',d:'Making AI payments feel safe, not scary: cutting checkout and support friction for Razorpay and Cleartrip without losing trust.'},
+ {k:['mobile','app','cubby','research','design system'],n:'Mobile App',t:'Mobile · Research · 2025',d:'From research to a shipped app: interviews, flows, a reusable design system and a hi-fi prototype.'},
+ {k:['floor','pilot','ops','operations','copilot'],n:'Floor Pilot',t:'Ops · AI copilot · 2026',d:'A copilot that turns floor chaos into decisions. AI suggests, people decide: a calmer tool for operations teams. The case study is coming soon.'}];
+const I=[
+ {id:'greet',k:['hi','hello','hey','yo','hola','namaste'],a:()=>({t:"Hey! I'm Sijo's agent. I can walk you through his projects, how he designs for AI, or how to reach him. What are you curious about?"})},
+ {id:'about',k:['who','about','sijo','background','yourself','introduce','summary','tldr'],a:()=>({t:"Sijo is a product designer working across UI/UX and agentic AI. He turns complex, autonomous systems into interfaces people can read, steer and undo, and he prototypes what he designs in code.",src:'About',acts:[['Read About',()=>go('about')]]})},
+ {id:'work',k:['work','project','projects','case','studies','portfolio','built','made','examples'],a:()=>({t:"Four selected projects:\n• Sijo Agent — agentic AI\n• AI Payments — fintech, Razorpay & Cleartrip\n• Mobile App — research to shipped app\n• Floor Pilot — ops copilot\nAsk about any one and I'll open it.",src:'Selected work',acts:[['See all projects',()=>go('work')]]})},
+ {id:'ai',k:['ai','agentic','agents','trust','principles','approach','philosophy','design for','hax','pair'],a:()=>({t:"Four principles he brings to every agentic product:\n1. Show the plan — agents reveal what they'll do first.\n2. Honest, not magic — confidence cues, sources, reversible actions.\n3. Design the failures — errors and handoffs get real craft.\n4. Ship to learn — prototype in code, test with real users.\nIt's grounded in Google PAIR, Microsoft HAX and shapeof.ai patterns.",src:'Approach',acts:[['Open Approach',()=>go('edge')]]})},
+ {id:'process',k:['process','method','how does he work','workflow','research','testing','user'],a:()=>({t:"His process: real user research and testing, flows and design systems in Figma, then prototyping in code with AI tools so ideas are tested as working software, not just mockups.",src:'About · Approach'})},
+ {id:'skills',k:['skill','skills','tool','tools','figma','code','coding','stack','prototype','prototyping'],a:()=>({t:"Agentic AI UX, product and interaction design, design systems, human-in-the-loop patterns, user research, Figma, and prototyping in code.",src:'About'})},
+ {id:'hire',k:['hire','hiring','available','availability','role','roles','job','open','freelance','remote','relocate','opportunity'],a:()=>({t:"Yes, Sijo is open to product design, UI/UX and AI product design roles. He's based in India and open to remote work.",src:'About',acts:[['Get in touch',()=>go('contact')]]})},
+ {id:'contact',k:['contact','email','mail','reach','linkedin','resume','cv','talk','call','connect'],a:()=>({t:EMAIL&&!/example\.com/.test(EMAIL)?`You can email him at ${EMAIL}, or use the LinkedIn and Resume links in the Contact section.`:"The Contact section at the bottom has his email, LinkedIn and resume. I'll take you there.",src:'Contact',acts:[['Go to Contact',()=>go('contact')]]})},
+ {id:'location',k:['where','location','based','country','india','timezone'],a:()=>({t:"He's based in India and open to remote work.",src:'About'})},
+ {id:'thanks',k:['thanks','thank','cool','great','nice','awesome','ok','okay'],a:()=>({t:"Anytime. Anything else you'd like to know?"})},
+ {id:'bot',k:['you','bot','real','gpt','llm','chatgpt','how do you work'],a:()=>({t:"Honest answer: I'm a scripted agent, not a large language model. I match your question to what's written on this site and point you to the source. If I'm unsure, I'll say so."})}];
+const norm=s=>' '+s.toLowerCase().replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ')+' ';
+const score=(q,keys)=>keys.reduce((n,k)=>n+(q.includes(' '+k+' ')||(k.length>4&&q.includes(k))?(k.includes(' ')?3:1+k.length/10):0),0);
+let lastProject=-1;
+function think(raw){const q=norm(raw);
+ // a specific project?
+ let pi=-1,pb=0;P.forEach((p,i)=>{const s=score(q,p.k)+(q.includes(p.n.toLowerCase())?3:0);if(s>pb){pb=s;pi=i}});
+ if(pi<0&&lastProject>=0&&/ more | that | it | this | open | detail| deeper | why | how /.test(q))pi=lastProject,pb=1;
+ if(pi>=0&&pb>=1){lastProject=pi;const p=P[pi];return{t:`${p.n} (${p.t})\n${p.d}`,src:'Selected work',conf:pb>=2?'high':'med',acts:[['Open this project',()=>openRow(pi)]],chips:['How does he design for AI?','Show another project','Is he open to roles?']}}
+ const ranked=I.map(x=>({x,s:score(q,x.k)})).filter(r=>r.s>0).sort((a,b)=>b.s-a.s);
+ if(!ranked.length)return{t:"I'm not sure about that one, and I'd rather not guess. I only know what's on this site: his projects, AI design approach, skills and availability. You can also ask Sijo directly.",conf:'low',acts:[['Contact Sijo',()=>go('contact')]],chips:['Show me his work','How does he design for AI?','Is he open to roles?']};
+ if(ranked[1]&&[ranked[0].x.id,ranked[1].x.id].sort().join()==='hire,location')ranked.splice(0,2,{x:I.find(x=>x.id==='hire'),s:9});
+ const a=ranked[0].x.a();a.conf=ranked[0].s>=1.5?'high':'med';
+ if(ranked[1]&&ranked[1].s>=ranked[0].s*.5&&!['greet','thanks'].includes(ranked[1].x.id)&&!['greet','thanks'].includes(ranked[0].x.id)){const b=ranked[1].x.a();a.t+='\n\n'+b.t;a.acts=[...(a.acts||[]),...(b.acts||[])].slice(0,2);a.src=[...new Set([a.src,b.src].filter(Boolean))].join(' · ')}
+ return a}
+const CH={greet:['What does Sijo do?','Show me his work','Is he open to roles?'],work:['Tell me about Sijo Agent','AI Payments project','Floor Pilot'],ai:['Show me an example','What tools does he use?','How can I contact him?'],hire:['How can I contact him?','Show me his work','Where is he based?']};
 const add=(t,who)=>{const d=document.createElement('div');d.className='msg '+who;d.textContent=t;M.appendChild(d);M.scrollTop=1e9;return d};
-const reply=q=>{add(q,'me');S.innerHTML='';const t=document.createElement('div');t.className='msg bot';t.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';M.appendChild(t);M.scrollTop=1e9;
- const l=q.toLowerCase();const hit=KB.find(([r])=>r.test(l));
- setTimeout(()=>{t.textContent=hit?hit[1]:"I'm a simple scripted agent, so I don't know that one yet. Try asking about his work, AI principles or availability — or email Sijo directly.";
-  if(/work|project|case/.test(l))setTimeout(()=>document.getElementById('work').scrollIntoView({behavior:'smooth'}),600);
-  if(/contact|email|reach/.test(l))setTimeout(()=>document.getElementById('contact').scrollIntoView({behavior:'smooth'}),600);
-  chips()},700+Math.random()*500)};
-const chips=()=>{S.innerHTML='';["What does Sijo do?","Show me his work","How does he design for AI?","Is he open to roles?"].forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>reply(c);S.appendChild(b)})};
-let started=false;const toggle=o=>{box.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);if(o){if(!started){started=true;add("Hi, I'm Sijo Agent ✦ I can tell you about Sijo's work, skills and availability.",'bot');chips()}setTimeout(()=>agentI.focus(),300)}};
-btn.onclick=()=>toggle(!box.classList.contains('open'));agentX.onclick=()=>toggle(false);
-addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
-agentF.onsubmit=e=>{e.preventDefault();const v=agentI.value.trim();if(v){reply(v);agentI.value=''}};})();
+function stream(el,text,done){const w=text.split(/(\s+)/);let i=0;el.textContent='';const p=document.createElement('span');el.appendChild(p);
+ const step=()=>{p.textContent+=w.slice(i,i+3).join('');i+=3;M.scrollTop=1e9;i<w.length?setTimeout(step,28):done()};
+ matchMedia('(prefers-reduced-motion: reduce)').matches?(p.textContent=text,done()):step()}
+let busy=false;
+function reply(q){if(busy)return;busy=true;add(q,'me');S.innerHTML='';
+ const t=document.createElement('div');t.className='msg bot';t.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';M.appendChild(t);M.scrollTop=1e9;
+ const r=think(q);if(/show another/i.test(q)){lastProject=(lastProject+1)%P.length;Object.assign(r,think(P[lastProject].n))}
+ setTimeout(()=>stream(t,r.t,()=>{
+  const meta=document.createElement('div');meta.className='ag-meta';
+  if(r.conf==='low')meta.innerHTML='<span class="ag-conf low">Not in my notes</span>';
+  else if(r.src)meta.innerHTML=`<span class="ag-src">Source · ${r.src}</span>`;
+  if(r.acts&&r.acts.length){const a=document.createElement('div');a.className='ag-acts';r.acts.forEach(([l,f])=>{const b=document.createElement('button');b.type='button';b.textContent=l+' →';b.onclick=f;a.appendChild(b)});t.appendChild(a)}
+  meta.innerHTML&&t.appendChild(meta);
+  const fb=document.createElement('div');fb.className='ag-fb';fb.innerHTML='<button type="button" aria-label="Helpful">👍</button><button type="button" aria-label="Not helpful">👎</button>';
+  fb.onclick=e=>{const b=e.target.closest('button');if(!b)return;fb.innerHTML=b.getAttribute('aria-label')==='Helpful'?'<span>Thanks!</span>':'<span>Noted. Try rephrasing, or email Sijo.</span>'};t.appendChild(fb);
+  const id=(I.find(x=>score(norm(q),x.k)>0)||{}).id;chips(r.chips||CH[id]);busy=false;M.scrollTop=1e9}),450+Math.random()*350)}
+const chips=list=>{S.innerHTML='';(list||["What does Sijo do?","Show me his work","How does he design for AI?","Is he open to roles?"]).forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>reply(c);S.appendChild(b)})};
+function intro(){M.innerHTML='';lastProject=-1;const d=add("Hi, I'm Sijo's agent. Ask me anything about his work.",'bot');
+ const c=document.createElement('div');c.className='ag-can';c.innerHTML='<b>I can</b><span>Walk you through his 4 projects</span><span>Explain how he designs for AI</span><span>Share availability and contact</span><b>I can’t</b><span>Book calls or see private files</span>';d.appendChild(c);chips()}
+let started=false;const toggle=o=>{box.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);if(o){if(!started){started=true;intro()}setTimeout(()=>agentI.focus({preventScroll:true}),300)}};
+btn.onclick=()=>toggle(!box.classList.contains('open'));agentX.onclick=()=>toggle(false);agentR.onclick=()=>{started=true;intro()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.classList.contains('embedded'))toggle(false)});
+agentF.onsubmit=e=>{e.preventDefault();const v=agentI.value.trim();if(v){reply(v);agentI.value=''}};
+window.__agentIntro=()=>{if(!started){started=true;intro()}};})();
 </script>
 <script>
 (()=>{const links=[...document.querySelectorAll('.side-nav a')];const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.dataset.s===e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
