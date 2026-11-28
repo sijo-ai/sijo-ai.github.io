@@ -708,7 +708,7 @@ body.menu-open .um-foot{opacity:1}
 .pv{position:fixed;inset:0;z-index:2147483000;background:#efedea;color:#121212;overflow:hidden;transform:translateY(105%);border-radius:50% 50% 0 0/14vh 14vh 0 0;visibility:hidden;transition:transform 1.25s cubic-bezier(.77,0,.18,1),border-radius 1.25s cubic-bezier(.77,0,.18,1),visibility 0s 1.25s}
 .pv.open{transform:none;border-radius:0;visibility:visible;transition:transform 1.25s cubic-bezier(.77,0,.18,1),border-radius 1.25s cubic-bezier(.77,0,.18,1),visibility 0s}
 .pv-in{will-change:transform;transform-origin:50% 0}
-.stage{transition:transform 1.3s cubic-bezier(.77,0,.18,1),filter 1.3s cubic-bezier(.77,0,.18,1)}
+html.pv-anim .stage{transition:transform 1.3s cubic-bezier(.77,0,.18,1),filter 1.3s cubic-bezier(.77,0,.18,1)}
 html.pv-on .stage{transform:scale(1.18) translateY(-4%);filter:blur(10px) brightness(.55)}
 .cdot,.cring{z-index:2147483600!important}
 html.pv-on .cdot{background:#121212!important}html.pv-on .cring{border-color:rgba(18,18,18,.55)!important;color:#121212!important}
@@ -958,6 +958,36 @@ html.sxon .chrome,html.sxon .c-copy{opacity:0;pointer-events:none;transform:tran
 .bg-btn{order:3;height:28px;padding:0 10px;border-radius:99px;border:1px solid rgba(255,255,255,.45);background:rgba(10,10,11,.35);backdrop-filter:blur(8px);color:#fff;font:400 11px/1 'acumin-pro','Inter Tight',sans-serif;letter-spacing:.02em;display:inline-flex;align-items:center;gap:3px;cursor:pointer;transition:border-color .3s,background .3s}
 .bg-btn b{font-weight:400}.bg-btn i{font-style:normal;margin-left:5px;display:inline-block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .bg-btn:hover{border-color:#fff;background:rgba(10,10,11,.6)}.bg-btn:hover i{transform:rotate(180deg)}
+/* ===== About v3 ===== */
+.ab .ab-state{grid-column:4/-1;margin:0;max-width:23ch;font:400 clamp(28px,3.3vw,56px)/1.13 'acumin-pro','Inter Tight',sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.ab .ab-state em{font-size:1.07em}
+.ab .ab-mute{color:#7c7a76}
+.ab-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:end;margin-top:clamp(80px,13vh,150px)}
+.ab-photo{grid-column:4/8;margin:0}
+.ab-ph{aspect-ratio:4/5;overflow:hidden;background:#1a1a1b}
+.ab-ph img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.04);transform:scale(1.12);transition:transform 1.8s cubic-bezier(.2,.8,.2,1),filter .9s}
+.ab-photo.in .ab-ph img{transform:scale(1)}.ab-photo:hover .ab-ph img{filter:grayscale(0)}
+.ab-photo figcaption{display:flex;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;letter-spacing:.02em;color:var(--mute)}
+.ab-bio{grid-column:9/-1;padding-bottom:2px}
+.ab-bio .ab-hi{font:italic 400 clamp(26px,2.3vw,40px)/1.1 'kepler-std-display','Instrument Serif',serif;color:var(--ink);margin:0 0 22px;letter-spacing:-.01em;max-width:none}
+.ab-bio p{font-size:clamp(15px,1.08vw,17px);line-height:1.62;color:#b9b7b3;margin:0 0 16px;max-width:34ch}
+.ab-pill{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:9px 16px;border:1px solid rgba(236,235,232,.45);border-radius:99px;color:var(--ink);text-decoration:none;font-size:13px;transition:background .4s,color .4s,border-color .4s}
+.ab-pill:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ab-facts{grid-column:4/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(80px,12vh,140px) 0 0;border-top:1px solid var(--line)}
+.ab-facts div{padding:20px 20px 0 0}.ab-facts div+div{padding-left:20px;border-left:1px solid var(--line)}
+.ab-facts dt{font:400 clamp(30px,3.1vw,54px)/1 'acumin-pro','Inter Tight',sans-serif;letter-spacing:-.045em;color:var(--ink);white-space:nowrap}
+.ab-facts dt span{font-family:'kepler-std-display','Instrument Serif',serif;font-style:italic;color:var(--mute)}
+.ab-facts dd{margin:12px 0 0;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.ab .ab-marq{margin-top:clamp(100px,15vh,170px)!important}
+.ab .ab-marq span{font-size:clamp(20px,2.3vw,38px)!important;color:#8d8b87!important}
+@media (max-width:1100px){.ab-photo{grid-column:4/9}.ab-bio{grid-column:9/-1}}
+@media (max-width:900px){.ab .ab-state{grid-column:1/-1}.ab-grid{grid-template-columns:1fr;row-gap:36px;margin-top:56px}.ab-photo,.ab-bio{grid-column:1/-1}.ab-photo{max-width:380px}.ab-facts{grid-column:1/-1;margin-top:64px}}
+@media (max-width:600px){.ab-facts{grid-template-columns:1fr}.ab-facts div,.ab-facts div+div{padding:18px 0;border-left:0}.ab-facts div+div{border-top:1px solid var(--line)}.ab-photo{max-width:none}}
+/* mixed-font lines: align every word on the text baseline (not the box top) so Kepler italic and Acumin sit on one line */
+[data-words] .w{vertical-align:baseline!important;overflow:visible!important;padding-bottom:.26em!important;margin-bottom:-.26em!important;clip-path:inset(-.6em -.3em 0 -.3em)}
+[data-words] .w>span{transform:translateY(135%)}
+[data-words].in .w>span{transform:none}
+.sx em,.ab .ab-state em{vertical-align:baseline;line-height:inherit}
 </style>
 </head>
 <body>
@@ -1004,18 +1034,24 @@ html.sxon .chrome,html.sxon .c-copy{opacity:0;pointer-events:none;transform:tran
  </div>
 </section>
 <div class="sx" id="content">
- <section class="sx-sec sx-intro" id="about">
+ <section class="sx-sec sx-intro ab" id="about">
   <div class="sx-lbl" data-rv><span>(01)</span><span>About</span></div>
-  <h2 class="sx-state" data-words>I design AI products <em>people actually trust</em>: calm interfaces for autonomous systems, with clear plans, honest confidence and an undo button.</h2>
-  <div class="sx-about">
-   <figure class="sx-photo" data-rv><div class="sx-ph-in"><img src="assets/sijo.jpg" alt="Sijo Joseph smiling in a white T-shirt" loading="lazy"></div><figcaption>That’s me 👋</figcaption></figure>
-   <div class="sx-bio" data-rv>
-    <p>Product designer working across UI/UX and agentic AI. I turn complex, autonomous systems into interfaces people can read, steer and undo, grounded in Google PAIR, Microsoft HAX and real user testing.</p>
-    <a class="sx-pill" href="#contact"><span class="sx-dot"></span>Available for product design roles</a>
-    <dl class="sx-facts"><div><dt>04</dt><dd>AI case studies</dd></div><div><dt>Figma → Code</dt><dd>I prototype what I design</dd></div><div><dt>India</dt><dd>Open to remote</dd></div></dl>
+  <h2 class="ab-state" data-words>I design AI products <em>people actually trust.</em> <span class="ab-mute">Calm interfaces for autonomous systems, with clear plans, honest confidence and an undo button.</span></h2>
+  <div class="ab-grid">
+   <figure class="ab-photo" data-rv><div class="ab-ph"><img src="assets/sijo.jpg" alt="Sijo Joseph smiling in a white T-shirt" loading="lazy"></div><figcaption><span>That’s me</span><span>👋</span></figcaption></figure>
+   <div class="ab-bio" data-rv>
+    <p class="ab-hi">Hi, I’m Sijo.</p>
+    <p>I’m a product designer working across UI/UX and agentic AI. I turn complex, autonomous systems into interfaces people can read, steer and undo.</p>
+    <p>My process is grounded in Google PAIR, Microsoft HAX and real user testing, and I prototype what I design in code.</p>
+    <a class="ab-pill" href="#contact"><span class="sx-dot"></span>Available for product design roles</a>
    </div>
   </div>
-  <div class="sx-marq" aria-label="Skills: Agentic AI UX, Product Design, Design Systems, Human-in-the-loop, Prototyping in code, User Research"><div aria-hidden="true"><span>Agentic AI UX ✦ Product Design ✦ Design Systems ✦ Human-in-the-loop ✦ Prototyping in code ✦ User Research ✦ Agentic AI UX ✦ Product Design ✦ Design Systems ✦ Human-in-the-loop ✦ Prototyping in code ✦ User Research ✦ </span><span>Agentic AI UX ✦ Product Design ✦ Design Systems ✦ Human-in-the-loop ✦ Prototyping in code ✦ User Research ✦ Agentic AI UX ✦ Product Design ✦ Design Systems ✦ Human-in-the-loop ✦ Prototyping in code ✦ User Research ✦ </span></div></div>
+  <dl class="ab-facts" data-rv>
+   <div><dt>04</dt><dd>AI case studies</dd></div>
+   <div><dt>Figma <span>→</span> Code</dt><dd>I prototype what I design</dd></div>
+   <div><dt>India</dt><dd>Open to remote work</dd></div>
+  </dl>
+  <div class="sx-marq ab-marq" aria-label="Skills: Agentic AI UX, Product Design, Design Systems, Human-in-the-loop, Prototyping in code, User Research"><div aria-hidden="true"><span>Agentic AI UX ✦ Product Design ✦ Design Systems ✦ Human-in-the-loop ✦ Prototyping in code ✦ User Research ✦ Agentic AI UX ✦ Product Design ✦ Design Systems ✦ Human-in-the-loop ✦ Prototyping in code ✦ User Research ✦ </span><span>Agentic AI UX ✦ Product Design ✦ Design Systems ✦ Human-in-the-loop ✦ Prototyping in code ✦ User Research ✦ Agentic AI UX ✦ Product Design ✦ Design Systems ✦ Human-in-the-loop ✦ Prototyping in code ✦ User Research ✦ </span></div></div>
  </section>
 
 
@@ -1097,7 +1133,7 @@ function f(){x.clearRect(0,0,w,h);mx+=(tx-mx)*.08;my+=(ty-my)*.08;mi+=(ti-mi)*.0
 document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(el.classList.contains('case')?0:(i%4)*.08)+'s';io.observe(el)});
 const st=document.getElementById('stage');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 let ticking=false;addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const p=Math.min(1,scrollY/innerHeight);
-st.style.transform=`scale(${1-p*.08}) translateY(${p*-40}px)`;st.style.filter=`blur(${p*6}px) brightness(${1-p*.15})`;ticking=false})},{passive:true});})();
+st.style.transform=`scale(${1-p*.08}) translateY(${p*-40}px)`;const q=Math.max(0,(p-.35)/.65);st.style.filter=q>0?`blur(${q*6}px) brightness(${1-q*.15})`:'';ticking=false})},{passive:true});})();
 </script>
 <script>
 (()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
@@ -1464,8 +1500,8 @@ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
  <div class="pv-grid"><a class="pv-card" href="#work" data-tags="ai" data-i="0" style="--c1:#16301f;--c2:#b8e35a;--c3:#2f6b4f;transition-delay:0.75s"><div class="pv-wrap"><div class="pv-cover"><i></i><em>Approve plan ✓</em><b>Sijo Agent</b></div><div class="pv-meta"><div><span>Sijo Agent</span><span class="k">Agentic AI, 2026</span></div><span class="ar">↘</span></div></div></a><a class="pv-card" href="#work" data-tags="ai fin" data-i="1" style="--c1:#0f2a2e;--c2:#3fc1c9;--c3:#1d5c7a;transition-delay:0.87s"><div class="pv-wrap"><div class="pv-cover"><i></i><em>Pay securely ↗</em><b>AI Payments</b></div><div class="pv-meta"><div><span>AI Payments</span><span class="k">Fintech · AI, 2025</span></div><span class="ar">↘</span></div></div></a><a class="pv-card" href="#work" data-tags="mob" data-i="2" style="--c1:#33180c;--c2:#ff8a3d;--c3:#a8431b;transition-delay:0.99s"><div class="pv-wrap"><div class="pv-cover"><i></i><em>Interviews → prototype</em><b>Mobile App</b></div><div class="pv-meta"><div><span>Mobile App</span><span class="k">Mobile · Research, 2025</span></div><span class="ar">↘</span></div></div></a><a class="pv-card" href="#work" data-tags="ai ops" data-i="3" style="--c1:#1d1630;--c2:#a78bfa;--c3:#4b3a8c;transition-delay:1.11s"><div class="pv-wrap"><div class="pv-cover"><i></i><em>AI suggests, people decide</em><b>Floor Pilot</b></div><div class="pv-meta"><div><span>Floor Pilot</span><span class="k">Ops · AI copilot, 2025</span></div><span class="ar">↘</span></div></div></a></div></div>
 </div>
 <script>(()=>{const pv=document.getElementById('pv');let last=null;
-const open=(e,push=true)=>{e&&e.preventDefault&&e.preventDefault();if(pv.classList.contains('open'))return;last=document.activeElement;pv.classList.add('open');document.documentElement.classList.add('pv-on');pv.setAttribute('aria-hidden','false');window.__lenis&&window.__lenis.stop();tgt=cur=0;if(push)history.pushState({pv:1},'','#projects');setTimeout(()=>pv.querySelector('.pv-filters button.on').focus({preventScroll:true}),900)};
-const close=(go,push=true)=>{pv.classList.remove('open');document.documentElement.classList.remove('pv-on');pv.setAttribute('aria-hidden','true');window.__lenis&&window.__lenis.start();if(push&&location.hash==='#projects')history.back();if(go){const t=document.getElementById(go);t&&setTimeout(()=>t.scrollIntoView(),50)}else last&&last.focus&&last.focus({preventScroll:true})};
+const open=(e,push=true)=>{e&&e.preventDefault&&e.preventDefault();if(pv.classList.contains('open'))return;last=document.activeElement;clearTimeout(window.__pvT);document.documentElement.classList.add('pv-anim');pv.classList.add('open');document.documentElement.classList.add('pv-on');pv.setAttribute('aria-hidden','false');window.__lenis&&window.__lenis.stop();tgt=cur=0;if(push)history.pushState({pv:1},'','#projects');setTimeout(()=>pv.querySelector('.pv-filters button.on').focus({preventScroll:true}),900)};
+const close=(go,push=true)=>{pv.classList.remove('open');document.documentElement.classList.remove('pv-on');clearTimeout(window.__pvT);document.documentElement.classList.add('pv-anim');window.__pvT=setTimeout(()=>document.documentElement.classList.remove('pv-anim'),1400);pv.setAttribute('aria-hidden','true');window.__lenis&&window.__lenis.start();if(push&&location.hash==='#projects')history.back();if(go){const t=document.getElementById(go);t&&setTimeout(()=>t.scrollIntoView(),50)}else last&&last.focus&&last.focus({preventScroll:true})};
 document.querySelectorAll('[data-pv-open],.hnav a[href="#work"]').forEach(a=>a.addEventListener('click',e=>{e.stopImmediatePropagation();open(e)},true));
 const tt=pv.querySelector('.pv-title');tt.innerHTML=[...tt.textContent].map((c,i)=>c===' '?' ':`<span class="lt"><span style="--i:${i}">${c}</span></span>`).join('');
 const pin=document.getElementById('pvIn');let tgt=0,cur=0,ty=0;const max=()=>Math.max(0,pin.scrollHeight-innerHeight);
@@ -1493,7 +1529,7 @@ const hero=document.querySelector('.hero'),tg=()=>document.documentElement.class
 // split headings into words for the rise-in
 R.querySelectorAll('[data-words]').forEach(h=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const w=document.createElement('span');w.className='w';const s=document.createElement('span');s.textContent=t;s.style.setProperty('--i',i++);w.append(s);f.append(w)});c.replaceWith(f)}else walk(c)})};walk(h)});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});
-R.querySelectorAll('[data-rv],[data-words],.sx-photo').forEach(el=>io.observe(el));
+R.querySelectorAll('[data-rv],[data-words],.sx-photo,.ab-photo').forEach(el=>io.observe(el));
 // work rows: accordion + floating preview that trails the cursor
 const rows=[...R.querySelectorAll('.sx-row')];
 rows.forEach(r=>r.querySelector('.sx-row-h').addEventListener('click',()=>{const o=!r.classList.contains('open');rows.forEach(x=>{x.classList.remove('open');x.querySelector('.sx-row-h').setAttribute('aria-expanded','false')});if(o){r.classList.add('open');r.querySelector('.sx-row-h').setAttribute('aria-expanded','true')}}));
