@@ -964,7 +964,6 @@ html.sxon .chrome,html.sxon .c-copy{opacity:0;pointer-events:none;transform:tran
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liq"><feTurbulence id="liqT" type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="3"/><feDisplacementMap id="liqD" in="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div class="chrome" aria-label="Quick controls">
  <button class="c-round" id="motionBtn" aria-pressed="false" title="Pause motion"><span class="bars"><i></i><i></i><i></i></span></button>
- <button class="bg-btn" id="bgBtn" type="button" aria-label="Change background photo" title="Change photo"><b>01</b>/03 <i aria-hidden="true">↻</i></button>
  <a class="c-pill roll" href="#projects" data-pv-open><span data-t="Selected work '26">Selected work '26</span></a>
 </div>
 <div class="c-copy" aria-hidden="true">©2026</div>
@@ -1384,10 +1383,8 @@ const fb=[0,1].map(()=>{const t=texInit(SW,SH,fill);const f=gl.createFramebuffer
 let cur=0;
 const photo=texInit(1,1,new Uint8Array([10,10,10,255]));let iw=1440,ih=960;
 // hero photos: framing (scale, offset x, offset y) and figure position (x, y, half-width, half-height) per photo
-const BGS=[{src:'assets/hero-forest-wide.jpg?v=1',co:[1,0,0],pd:[.5,.23,.03,.11]},
- {src:'assets/hero-park-wide.jpg?v=1',co:[.74,0,-.13],pd:[.5,.33,.05,.21]},
- {src:'assets/hero-door-wide.jpg?v=1',co:[.74,.03,-.13],pd:[.52,.3,.07,.28]}];
-let bgi=0;try{bgi=Math.min(BGS.length-1,Math.max(0,+(localStorage.getItem('heroBg')||0)))}catch(e){}
+const BGS=[{src:'assets/hero-forest-wide.jpg?v=1',co:[1,0,0],pd:[.5,.23,.03,.11]}];
+let bgi=0;
 const loadBg=(i,cb)=>{const im=new Image();im.onload=()=>{iw=im.width;ih=im.height;gl.bindTexture(gl.TEXTURE_2D,photo);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);bgi=i;cb&&cb()};im.src=BGS[i].src};
 loadBg(bgi);
 window.__nextBg=()=>{const n=(bgi+1)%BGS.length;cv.style.transition='opacity .35s';cv.style.opacity=0;setTimeout(()=>loadBg(n,()=>{cv.style.opacity=1;try{localStorage.setItem('heroBg',n)}catch(e){}const b=document.getElementById('bgBtn');if(b)b.querySelector('b').textContent=String(n+1).padStart(2,'0')}),350);return n};
@@ -1506,6 +1503,5 @@ addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY},{passive:true});
 rows.forEach(r=>{const h=r.querySelector('.sx-row-h');h.addEventListener('pointerenter',()=>{if(r.classList.contains('open'))return;['--c1','--c2','--c3'].forEach(k=>pv.style.setProperty(k,r.style.getPropertyValue(k)));pv.classList.add('on');act=true});h.addEventListener('pointerleave',()=>{pv.classList.remove('on');act=false});h.addEventListener('click',()=>{pv.classList.remove('on')})});
 (function f(){requestAnimationFrame(f);px+=(x-px)*.12;py+=(y-py)*.12;if(act||pv.classList.contains('on'))pv.style.left=px+'px',pv.style.top=py+'px'})();
 })();</script>
-<script>(()=>{const b=document.getElementById('bgBtn');if(!b)return;const sync=()=>{if(window.__bgIndex)b.querySelector('b').textContent=String(window.__bgIndex()+1).padStart(2,'0')};setTimeout(sync,300);b.addEventListener('click',()=>{window.__nextBg&&window.__nextBg()})})();</script>
 </body>
 </html>
