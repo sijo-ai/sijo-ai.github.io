@@ -1062,6 +1062,28 @@ html.sxon .chrome,html.sxon .c-copy{opacity:0;pointer-events:none;transform:tran
 .sx-ap-list{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important}
 .agent .msg{position:static!important;inset:auto!important;width:auto!important;height:auto!important}.agent .msg.me{align-self:flex-end!important}
 .agent .msg{aspect-ratio:auto!important;translate:none!important;right:auto!important;top:auto!important;border-radius:14px 14px 4px 14px;overflow:visible!important}.agent .msg.bot{border-radius:0!important}.agent .msg.me{width:auto!important;max-width:85%!important}
+
+/* ===== v5: no section labels, full-width layout, skills chips ===== */
+.sx-sec>*{grid-column:1/-1!important}
+.ab .ab-state{grid-column:1/-1!important;max-width:26ch!important;font-size:clamp(34px,4.6vw,76px)!important;line-height:1.06!important}
+.ab-grid{grid-column:1/-1!important;margin-top:clamp(70px,11vh,130px)!important;align-items:end!important}
+.ab-photo{grid-column:1/6!important}
+.ab-bio{grid-column:7/-1!important;max-width:520px}
+.ab-bio p{max-width:40ch!important}
+.sx-h,.sx-big{max-width:16ch}
+.sk{grid-column:1/-1!important;margin:clamp(90px,14vh,160px) 0 0}
+.sk-k{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:0 0 22px;padding-top:14px;border-top:1px solid var(--line)}
+.sk>div{display:flex;flex-direction:column;gap:12px;margin:0 calc(-1*var(--m));-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.sk-row{overflow:hidden}
+.sk-track{display:flex;gap:12px;width:max-content;padding-right:12px;animation:skm 46s linear infinite}
+.sk-row.rev .sk-track{animation-direction:reverse;animation-duration:52s}
+.sk:hover .sk-track{animation-play-state:paused}
+.sk-c{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;padding:12px 22px;border:1px solid var(--line);border-radius:99px;font:400 clamp(15px,1.25vw,19px)/1 'acumin-pro','Inter Tight',sans-serif;letter-spacing:-.01em;color:#d9d7d3;transition:background .4s,color .4s,border-color .4s}
+.sk-c::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--mute);transition:background .4s}
+.sk-c:hover{background:var(--ink);color:#0c0c0d;border-color:var(--ink)}.sk-c:hover::before{background:#e4572e}
+@keyframes skm{to{transform:translateX(-50%)}}
+@media (max-width:900px){.ab-photo,.ab-bio{grid-column:1/-1!important}.ab-bio{max-width:none}}
+@media (prefers-reduced-motion:reduce){.sk-track{animation:none}}
 </style>
 </head>
 <body>
@@ -1109,7 +1131,6 @@ html.sxon .chrome,html.sxon .c-copy{opacity:0;pointer-events:none;transform:tran
 </section>
 <div class="sx" id="content">
  <section class="sx-sec sx-intro ab" id="about">
-  <div class="sx-lbl" data-rv><span>(01)</span><span>About</span></div>
   <h2 class="ab-state" data-words>I design AI products <em>people actually trust.</em> <span class="ab-mute">Calm interfaces for autonomous systems, with clear plans, honest confidence and an undo button.</span></h2>
   <div class="ab-grid">
    <figure class="ab-photo" data-rv><div class="ab-ph"><img src="assets/sijo.jpg" alt="Sijo Joseph smiling in a white T-shirt" loading="lazy"></div><figcaption><span>That’s me</span><span>👋</span></figcaption></figure>
@@ -1120,17 +1141,11 @@ html.sxon .chrome,html.sxon .c-copy{opacity:0;pointer-events:none;transform:tran
     <a class="ab-pill" href="#contact"><span class="sx-dot"></span>Available for product design roles</a>
    </div>
   </div>
-  <dl class="ab-facts" data-rv>
-   <div><dt>04</dt><dd>AI case studies</dd></div>
-   <div><dt>Figma → Code</dt><dd>I prototype what I design</dd></div>
-   <div><dt>India</dt><dd>Open to remote work</dd></div>
-  </dl>
-  <div class="sx-marq ab-marq" aria-label="Skills: Agentic AI UX, Product Design, Design Systems, Human-in-the-loop, Prototyping in code, User Research"><div aria-hidden="true"><span>Agentic AI UX ✦ Product Design ✦ Design Systems ✦ Human-in-the-loop ✦ Prototyping in code ✦ User Research ✦ Agentic AI UX ✦ Product Design ✦ Design Systems ✦ Human-in-the-loop ✦ Prototyping in code ✦ User Research ✦ </span><span>Agentic AI UX ✦ Product Design ✦ Design Systems ✦ Human-in-the-loop ✦ Prototyping in code ✦ User Research ✦ Agentic AI UX ✦ Product Design ✦ Design Systems ✦ Human-in-the-loop ✦ Prototyping in code ✦ User Research ✦ </span></div></div>
+  <div class="sk" aria-label="Skills: Agentic AI UX, Product Design, Design Systems, Human-in-the-loop, Prototyping in code, User Research, Interaction Design, AI Trust &amp; Safety, Figma, Usability Testing, Information Architecture, Motion"><p class="sk-k">What I work with</p><div aria-hidden="true"><div class="sk-row"><div class="sk-track"><span class="sk-c">Agentic AI UX</span><span class="sk-c">Product Design</span><span class="sk-c">Design Systems</span><span class="sk-c">Human-in-the-loop</span><span class="sk-c">Prototyping in code</span><span class="sk-c">User Research</span><span class="sk-c">Agentic AI UX</span><span class="sk-c">Product Design</span><span class="sk-c">Design Systems</span><span class="sk-c">Human-in-the-loop</span><span class="sk-c">Prototyping in code</span><span class="sk-c">User Research</span></div></div><div class="sk-row rev"><div class="sk-track"><span class="sk-c">Interaction Design</span><span class="sk-c">AI Trust &amp; Safety</span><span class="sk-c">Figma</span><span class="sk-c">Usability Testing</span><span class="sk-c">Information Architecture</span><span class="sk-c">Motion</span><span class="sk-c">Interaction Design</span><span class="sk-c">AI Trust &amp; Safety</span><span class="sk-c">Figma</span><span class="sk-c">Usability Testing</span><span class="sk-c">Information Architecture</span><span class="sk-c">Motion</span></div></div></div></div>
  </section>
 
 
  <section class="sx-sec sx-work" id="work">
-  <div class="sx-lbl" data-rv><span>(02)</span><span>Selected work</span><span class="sx-lbl-r">2025 — 2026</span></div>
   <h2 class="sx-h" data-words>Problems I’ve <em>solved.</em></h2>
   <div class="sx-rows">
    <article class="sx-row" data-i="0" style="--c1:#16301f;--c2:#b8e35a;--c3:#2f6b4f">
@@ -1154,14 +1169,12 @@ html.sxon .chrome,html.sxon .c-copy{opacity:0;pointer-events:none;transform:tran
  </section>
 
  <section class="sx-sec sx-ap" id="edge">
-  <div class="sx-lbl" data-rv><span>(03)</span><span>Approach</span></div>
   <h2 class="sx-h" data-words>How I design <em>for AI.</em></h2>
   <p class="sx-sub" data-rv>Four principles I bring to every agentic product, grounded in Google PAIR, Microsoft HAX and shapeof.ai patterns.</p>
   <ol class="sx-ap-list"><li class="sx-ap-i" data-rv><span class="sx-ap-n">01</span><h3>Show the plan</h3><p>Agents reveal what they’ll do before they do it, so people can correct course early.</p><small>Plan previews · Step lists</small></li><li class="sx-ap-i" data-rv><span class="sx-ap-n">02</span><h3>Honest, not magic</h3><p>Confidence cues, sources and reversible actions. Trust is designed, not assumed.</p><small>Confidence · Sources</small></li><li class="sx-ap-i" data-rv><span class="sx-ap-n">03</span><h3>Design the failures</h3><p>Errors, uncertainty and handoffs get as much craft as the happy path.</p><small>Recovery · Handoffs</small></li><li class="sx-ap-i" data-rv><span class="sx-ap-n">04</span><h3>Ship to learn</h3><p>I prototype in code with AI tools and test with real users, fast.</p><small>Prototypes · Testing</small></li></ol>
  </section>
 
  <footer class="sx-sec sx-foot" id="contact">
-  <div class="sx-lbl" data-rv><span>(04)</span><span>Contact</span></div>
   <h2 class="sx-big" data-words>Let’s build something people <em>trust.</em></h2>
   <div class="sx-reach" data-rv>
    <a class="sx-mail" href="mailto:you@example.com?subject=Hello%20Sijo"><span class="sx-k">Roles, collabs or just hi</span><span class="sx-v">you@example.com</span><span class="sx-go">↗</span></a>
