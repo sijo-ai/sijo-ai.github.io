@@ -898,11 +898,62 @@ html,body{background:#0b0b0c!important}
 /* floating hero controls adapt once the light sections take over */
 .chrome,.c-copy{transition:opacity .5s,transform .5s}
 html.sxon .chrome,html.sxon .c-copy{opacity:0;pointer-events:none;transform:translateY(12px)}
-html.sxon .hnav a,html.sxon .hnav a *{color:#1b1b1b!important}
-html.sxon .hnav a:hover{border-color:#1b1b1b!important}
-html.sxon .brand img{filter:invert(1)}
-html.sxon .dots-btn{background:#1b1b1b!important}html.sxon .dots-btn b{background:#ece9e4!important}
+
 @media (prefers-reduced-motion:reduce){[data-rv],[data-words] .w>span{transition:none!important;transform:none!important;opacity:1!important}.sx-marq>div{animation:none}}
+/* ===== sections v2: dark editorial system, 12-col grid, refined type ===== */
+.sx{--paper:#0c0c0d;--ink:#ecebe8;--mute:#8d8b87;--line:rgba(236,235,232,.13);--gut:clamp(16px,2vw,32px);background:var(--paper)!important;color:var(--ink)!important;border-radius:0!important;margin-top:0!important;font-size:clamp(15px,1.05vw,17px)!important}
+.sx::before{content:"";position:absolute;left:0;right:0;top:-38vh;height:38vh;background:linear-gradient(rgba(12,12,13,0),rgba(12,12,13,.55) 45%,#0c0c0d);pointer-events:none}
+.sx-sec{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);padding:clamp(110px,17vh,210px) var(--m) 0!important}
+.sx-sec>*{grid-column:4/-1;min-width:0}
+.sx-sec>.sx-lbl{grid-column:1/4;border-top:0!important;padding-top:0!important;margin:0!important;align-self:start;position:relative;top:.55em;font-size:12px!important;letter-spacing:.04em!important;color:var(--mute)}
+.sx-lbl-r{display:none}
+.sx-state{font:400 clamp(26px,3.15vw,54px)/1.14 'acumin-pro','Inter Tight',sans-serif!important;letter-spacing:-.03em!important;max-width:27ch!important;text-indent:clamp(60px,12vw,220px)}
+.sx-h{font:400 clamp(36px,4.7vw,84px)/1.02 'acumin-pro','Inter Tight',sans-serif!important;letter-spacing:-.04em!important;margin:0 0 clamp(40px,7vh,80px)!important}
+.sx-sub{margin:calc(-1*clamp(24px,4vh,48px)) 0 clamp(40px,7vh,72px)!important;max-width:46ch;color:var(--mute)!important;font-size:clamp(15px,1.1vw,18px)}
+/* about */
+.sx-about{grid-template-columns:minmax(0,4fr) minmax(0,5fr)!important;gap:clamp(24px,4vw,72px)!important;margin-top:clamp(64px,11vh,130px)!important}
+.sx-ph-in{aspect-ratio:4/5;max-width:420px;border-radius:2px!important;background:#1a1a1b!important}
+.sx-photo figcaption{color:var(--mute)!important;font-size:12px!important}
+.sx-bio p{font-size:clamp(16px,1.2vw,20px)!important;line-height:1.55!important;color:#cfcdc9;max-width:38ch!important}
+.sx-pill{border-color:rgba(236,235,232,.6)!important;color:var(--ink)!important;font-size:13px!important;padding:9px 16px!important}
+.sx-pill:hover{background:var(--ink)!important;color:var(--paper)!important}
+.sx-facts{border-top:1px solid var(--line)!important;margin-top:clamp(36px,6vh,64px)!important}
+.sx-facts dt{font-size:clamp(20px,1.8vw,30px)!important}
+.sx-facts dd{color:var(--mute)!important;font-size:12px!important}
+.sx-facts div+div{border-left:1px solid var(--line)!important}
+.sx-marq{grid-column:1/-1!important;margin:clamp(90px,14vh,170px) calc(-1*var(--m)) 0!important;border-block:1px solid var(--line)!important;padding:clamp(12px,2vh,20px) 0!important}
+.sx-marq span{font-size:clamp(22px,2.9vw,48px)!important;color:#d9d7d3}
+/* work rows */
+.sx-rows{border-top:1px solid rgba(236,235,232,.35)!important}
+.sx-row{border-bottom:1px solid var(--line)!important}
+.sx-row-h{grid-template-columns:2.6em minmax(0,1fr) auto 3.4em 22px!important;padding:clamp(16px,2.6vh,26px) 0!important}
+.sx-name{font-size:clamp(26px,3.4vw,58px)!important;letter-spacing:-.04em!important}
+.sx-n,.sx-cat,.sx-yr{font-size:12px!important;color:var(--mute)!important}
+.sx-row-in h3{font-size:clamp(19px,1.7vw,28px)!important}
+.sx-row-in p{color:#bdbbb7!important;font-size:clamp(15px,1.05vw,17px)}
+.sx-soon{border-color:var(--line)!important;color:var(--mute)!important;font-size:12px!important}
+.sx-cta{background:var(--ink)!important;color:var(--paper)!important;font-size:14px!important;padding:11px 20px!important;justify-self:start;width:max-content}
+/* approach */
+.sx-ap-list{border-top:1px solid rgba(236,235,232,.35)!important}
+.sx-ap-i+.sx-ap-i{border-left:1px solid var(--line)!important}
+.sx-ap-n{font-size:clamp(32px,3vw,52px)!important;margin-bottom:clamp(24px,5vh,56px)!important;color:#d9d7d3}
+.sx-ap-i h3{font-size:clamp(18px,1.4vw,23px)!important}
+.sx-ap-i p{color:#bdbbb7!important;font-size:clamp(14px,.98vw,16px)!important;line-height:1.55}
+.sx-ap-i small{color:var(--mute)!important}
+/* contact */
+.sx-big{font-size:clamp(40px,6.2vw,110px)!important;letter-spacing:-.045em!important;max-width:13ch!important;margin-bottom:clamp(48px,8vh,96px)!important}
+.sx-reach{border-top:1px solid rgba(236,235,232,.35)!important}
+.sx-k{color:var(--mute)!important;font-size:12px!important}
+.sx-v{font-size:clamp(26px,3.2vw,56px)!important}
+.sx-mail,.sx-ul{color:var(--ink)!important}
+.sx-sign{grid-column:1/-1!important;margin:clamp(100px,16vh,190px) 0 clamp(18px,3vh,30px)!important;gap:clamp(10px,1.2vw,20px)!important;align-items:flex-end!important}
+.sx-sign img{height:clamp(34px,3.6vw,62px)!important;filter:none!important;margin-bottom:.4%}
+.sx-sign span{font-size:clamp(34px,4.6vw,82px)!important;line-height:.9!important;letter-spacing:-.04em!important}
+.sx-small{grid-column:1/-1!important;border-top:1px solid var(--line)!important;color:var(--mute)!important;font-size:12px!important}
+.sx-foot{background:transparent!important}
+.sx-prev{border-radius:2px}
+[data-words] .w,[data-words] em{text-indent:0}
+@media (max-width:900px){.sx-sec>*,.sx-sec>.sx-lbl{grid-column:1/-1!important}.sx-sec>.sx-lbl{top:0;margin-bottom:clamp(24px,4vh,40px)!important}.sx-state{text-indent:0}.sx-ph-in{max-width:none}}
 </style>
 </head>
 <body>
@@ -963,21 +1014,9 @@ html.sxon .dots-btn{background:#1b1b1b!important}html.sxon .dots-btn b{backgroun
   <div class="sx-marq" aria-label="Skills: Agentic AI UX, Product Design, Design Systems, Human-in-the-loop, Prototyping in code, User Research"><div aria-hidden="true"><span>Agentic AI UX ✦ Product Design ✦ Design Systems ✦ Human-in-the-loop ✦ Prototyping in code ✦ User Research ✦ Agentic AI UX ✦ Product Design ✦ Design Systems ✦ Human-in-the-loop ✦ Prototyping in code ✦ User Research ✦ </span><span>Agentic AI UX ✦ Product Design ✦ Design Systems ✦ Human-in-the-loop ✦ Prototyping in code ✦ User Research ✦ Agentic AI UX ✦ Product Design ✦ Design Systems ✦ Human-in-the-loop ✦ Prototyping in code ✦ User Research ✦ </span></div></div>
  </section>
 
- <section class="sx-sec sx-mark" id="mark">
-  <div class="sx-lbl" data-rv><span>(02)</span><span>The mark</span></div>
-  <div class="sx-mk">
-   <div class="sx-mk-stick"><svg class="sx-mk-svg" viewBox="14 4 272 362" role="img" aria-label="The sijo mark: a cursive ij drawn as one line across a frame">
-    <path data-p="frame" d="M30 350 V56 A36 36 0 0 1 66 20 H270 V350 Z" fill="none" stroke="currentColor" stroke-width="12"/>
-    <path data-p="frame" class="sx-corner" d="M30 92 V56 A36 36 0 0 1 66 20 H102" fill="none" stroke="currentColor" stroke-width="12"/>
-    <g transform="translate(0 -50)"><path data-p="line" d="M30 236 C70 236 100 224 112 192 C114 214 118 236 138 236 C160 236 186 210 202 180 C196 226 178 276 154 310 C142 328 112 334 116 314 C120 296 160 276 196 262 C226 252 250 240 270 228" fill="none" stroke="currentColor" stroke-width="17" stroke-linejoin="round"/>
-    <path data-p="loop" d="M178 276 C168 296 162 304 154 310 C142 328 112 334 116 314 C120 296 160 276 196 262" fill="none" stroke="currentColor" stroke-width="17" stroke-linejoin="round"/>
-    <circle data-p="dot" cx="157" cy="150" r="13" fill="currentColor"/></g></svg></div>
-   <ol class="sx-mk-list"><li class="sx-mk-i" data-part="line"><span class="sx-mk-n">01</span><h3>ij, the heart of Sijo</h3><p>The mark is only the two letters in the middle of my name, written by hand. I design from the inside out, from the core of a problem, and I want AI to still feel made by people.</p></li><li class="sx-mk-i" data-part="line"><span class="sx-mk-n">02</span><h3>One line, one journey</h3><p>The letters are a single unbroken stroke that enters the frame on the left and leaves on the right. That is a user journey: arrive, move through, leave having done what you came for. No breaks, no dead ends.</p></li><li class="sx-mk-i" data-part="line"><span class="sx-mk-n">03</span><h3>The horizon</h3><p>The line splits the frame in two. Above it is what people see and touch, the interface. Below it is what they don’t: the systems, data and agents. My work is the line where the two meet.</p></li><li class="sx-mk-i" data-part="loop"><span class="sx-mk-n">04</span><h3>The loop goes deeper</h3><p>The j dips below the horizon, loops, and comes back up to keep going. That is research: going beneath the surface to understand what’s really happening, then returning with a better answer.</p></li><li class="sx-mk-i" data-part="dot"><span class="sx-mk-n">05</span><h3>One shared dot</h3><p>The i and j share a single dot. One idea, two minds: a person and an AI working on the same thought, with the person still in charge. It also reads like a cursor, the smallest point on a screen.</p></li><li class="sx-mk-i" data-part="frame"><span class="sx-mk-n">06</span><h3>A frame with one soft corner</h3><p>The rectangle is the screen I design within. Only one corner is rounded: structure and systems, with one deliberately human edge. Calm, honest and in your control.</p></li></ol>
-  </div>
- </section>
 
  <section class="sx-sec sx-work" id="work">
-  <div class="sx-lbl" data-rv><span>(03)</span><span>Selected work</span><span class="sx-lbl-r">2025 — 2026</span></div>
+  <div class="sx-lbl" data-rv><span>(02)</span><span>Selected work</span><span class="sx-lbl-r">2025 — 2026</span></div>
   <h2 class="sx-h" data-words>Problems I’ve <em>solved.</em></h2>
   <div class="sx-rows">
    <article class="sx-row" data-i="0" style="--c1:#16301f;--c2:#b8e35a;--c3:#2f6b4f">
@@ -1001,14 +1040,14 @@ html.sxon .dots-btn{background:#1b1b1b!important}html.sxon .dots-btn b{backgroun
  </section>
 
  <section class="sx-sec sx-ap" id="edge">
-  <div class="sx-lbl" data-rv><span>(04)</span><span>Approach</span></div>
+  <div class="sx-lbl" data-rv><span>(03)</span><span>Approach</span></div>
   <h2 class="sx-h" data-words>How I design <em>for AI.</em></h2>
   <p class="sx-sub" data-rv>Four principles I bring to every agentic product, grounded in Google PAIR, Microsoft HAX and shapeof.ai patterns.</p>
   <ol class="sx-ap-list"><li class="sx-ap-i" data-rv><span class="sx-ap-n">01</span><h3>Show the plan</h3><p>Agents reveal what they’ll do before they do it, so people can correct course early.</p><small>Plan previews · Step lists</small></li><li class="sx-ap-i" data-rv><span class="sx-ap-n">02</span><h3>Honest, not magic</h3><p>Confidence cues, sources and reversible actions. Trust is designed, not assumed.</p><small>Confidence · Sources</small></li><li class="sx-ap-i" data-rv><span class="sx-ap-n">03</span><h3>Design the failures</h3><p>Errors, uncertainty and handoffs get as much craft as the happy path.</p><small>Recovery · Handoffs</small></li><li class="sx-ap-i" data-rv><span class="sx-ap-n">04</span><h3>Ship to learn</h3><p>I prototype in code with AI tools and test with real users, fast.</p><small>Prototypes · Testing</small></li></ol>
  </section>
 
  <footer class="sx-sec sx-foot" id="contact">
-  <div class="sx-lbl" data-rv><span>(05)</span><span>Contact</span></div>
+  <div class="sx-lbl" data-rv><span>(04)</span><span>Contact</span></div>
   <h2 class="sx-big" data-words>Let’s build something people <em>trust.</em></h2>
   <div class="sx-reach" data-rv>
    <a class="sx-mail" href="mailto:you@example.com?subject=Hello%20Sijo"><span class="sx-k">Roles, collabs or just hi</span><span class="sx-v">you@example.com</span><span class="sx-go">↗</span></a>
@@ -1445,11 +1484,6 @@ const hero=document.querySelector('.hero'),tg=()=>document.documentElement.class
 R.querySelectorAll('[data-words]').forEach(h=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const w=document.createElement('span');w.className='w';const s=document.createElement('span');s.textContent=t;s.style.setProperty('--i',i++);w.append(s);f.append(w)});c.replaceWith(f)}else walk(c)})};walk(h)});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});
 R.querySelectorAll('[data-rv],[data-words],.sx-photo').forEach(el=>io.observe(el));
-// the mark: highlight the part that matches the paragraph in view
-const svg=R.querySelector('.sx-mk-svg'),items=[...R.querySelectorAll('.sx-mk-i')];
-const mo=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;items.forEach(x=>x.classList.toggle('cur',x===e.target));svg.setAttribute('class','sx-mk-svg on on-'+e.target.dataset.part)}),{rootMargin:'-45% 0px -45% 0px'});
-items.forEach(x=>mo.observe(x));
-new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting){svg.setAttribute('class','sx-mk-svg');items.forEach(x=>x.classList.remove('cur'))}})).observe(R.querySelector('.sx-mk'));
 // work rows: accordion + floating preview that trails the cursor
 const rows=[...R.querySelectorAll('.sx-row')];
 rows.forEach(r=>r.querySelector('.sx-row-h').addEventListener('click',()=>{const o=!r.classList.contains('open');rows.forEach(x=>{x.classList.remove('open');x.querySelector('.sx-row-h').setAttribute('aria-expanded','false')});if(o){r.classList.add('open');r.querySelector('.sx-row-h').setAttribute('aria-expanded','true')}}));
