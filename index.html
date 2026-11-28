@@ -988,6 +988,80 @@ html.sxon .chrome,html.sxon .c-copy{opacity:0;pointer-events:none;transform:tran
 [data-words] .w>span{transform:translateY(135%)}
 [data-words].in .w>span{transform:none}
 .sx em,.ab .ab-state em{vertical-align:baseline;line-height:inherit}
+/* ===== polish v4: facts, work, approach, contact, sidebar + agent ===== */
+.ab-facts{align-items:start}.ab-facts div{display:flex;flex-direction:column;justify-content:flex-start;min-width:0}
+.ab-facts dt{line-height:1!important;height:1em;font-size:clamp(28px,2.8vw,50px)!important}
+.ab-facts dd{white-space:normal;line-height:1.4}
+.sx-work .sx-h{margin-bottom:clamp(36px,6vh,64px)!important}
+.sx-row-h{grid-template-columns:2.4em minmax(0,1fr) minmax(0,auto) 3.2em 20px!important;align-items:baseline!important;column-gap:clamp(12px,1.6vw,24px)!important;padding:clamp(18px,2.8vh,28px) 0!important}
+.sx-name{font-size:clamp(26px,3vw,50px)!important;line-height:1.05!important;letter-spacing:-.035em!important;transition:transform .6s cubic-bezier(.2,.8,.2,1),color .4s!important}
+.sx-row:hover .sx-name{font-family:'acumin-pro','Inter Tight',sans-serif!important;font-style:normal!important;letter-spacing:-.035em!important;transform:translateX(10px);color:#fff}
+.sx-rows:hover .sx-row-h{opacity:.4!important}.sx-rows .sx-row:hover .sx-row-h,.sx-row.open .sx-row-h{opacity:1!important}
+.sx-cat,.sx-yr{align-self:baseline;white-space:nowrap}
+.sx-row-in{padding-left:calc(2.4em + clamp(12px,1.6vw,24px))}
+.sx-cta{margin-top:clamp(32px,5vh,56px)!important}
+.sx-ap-list{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))!important;column-gap:clamp(20px,2.4vw,36px)!important;border-top:0!important}
+.sx-ap-i,.sx-ap-i+.sx-ap-i{padding:20px 0 28px!important;border-left:0!important;border-top:1px solid rgba(236,235,232,.3)!important}
+.sx-ap-n{margin-bottom:clamp(22px,4vh,44px)!important}
+.sx-reach{grid-template-columns:minmax(0,1fr) auto!important}
+.sx-mail{grid-template-columns:auto auto!important;justify-content:start;column-gap:18px}
+.sb{display:none}
+@media (min-width:1200px){
+ :root{--sbw:clamp(300px,23vw,360px)}
+ .sx-sec{padding-right:calc(var(--sbw) + var(--m) + 24px)!important}
+ .sb{display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;width:var(--sbw);z-index:40;padding:var(--m) var(--m) var(--m) 24px;background:#0c0c0d;border-left:1px solid rgba(236,235,232,.1);opacity:0;transform:translateX(24px);pointer-events:none;transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+ html.sxon .sb{opacity:1;transform:none;pointer-events:auto}
+ html.sxon .agent-btn{opacity:0;pointer-events:none}
+}
+.sb-me{display:flex;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid rgba(236,235,232,.1)}
+.sb-me img{width:40px;height:40px;border-radius:50%;object-fit:cover;filter:grayscale(1)}
+.sb-me b{display:block;font:italic 400 20px/1.1 'kepler-std-display','Instrument Serif',serif;color:#ecebe8}
+.sb-me span{display:block;font-size:12px;color:#8d8b87;margin-top:3px}
+.sb-nav{display:flex;flex-direction:column;padding:10px 0 14px;border-bottom:1px solid rgba(236,235,232,.1)}
+.sb-nav a{display:flex;align-items:baseline;gap:12px;padding:8px 0;color:#8d8b87;text-decoration:none;font-size:15px;transition:color .3s}
+.sb-nav a i{font-style:normal;font-size:11px;width:20px}
+.sb-nav a sup{font-size:10px;margin-left:-6px}
+.sb-nav a span{position:relative}
+.sb-nav a span::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.sb-nav a:hover,.sb-nav a.on{color:#ecebe8}.sb-nav a.on span::after,.sb-nav a:hover span::after{transform:scaleX(1)}
+.sb-agent{flex:1;min-height:0;display:flex;margin-top:18px}
+.agent{background:#111112!important;border:1px solid rgba(236,235,232,.12)!important;border-radius:16px!important;backdrop-filter:none!important;color:#ecebe8!important;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.agent header{font:400 15px/1.2 'acumin-pro','Inter Tight',sans-serif!important;border-color:rgba(236,235,232,.1)!important;padding:14px 16px!important}
+.agent header .orbv{width:30px!important;height:30px!important}
+.agent header small{font:400 12px 'acumin-pro','Inter Tight',sans-serif!important;color:#8d8b87!important}
+.agent header button{background:transparent!important;border:1px solid rgba(236,235,232,.2)!important;color:#ecebe8!important;width:30px!important;height:30px!important;font-size:12px!important}
+.agent .msgs{padding:16px!important;gap:14px!important;scrollbar-width:thin}
+.agent .msg{font:400 14px/1.55 'acumin-pro','Inter Tight',sans-serif!important;max-width:90%!important}
+.agent .msg.bot{background:transparent!important;border:0!important;border-left:1px solid rgba(236,235,232,.28)!important;border-radius:0!important;padding:0 0 0 12px!important;color:#d6d4d0}
+.agent .msg.me{background:#ecebe8!important;color:#0c0c0d!important;border-radius:14px 14px 4px 14px!important;padding:8px 13px!important}
+.agent .sugg{padding:0 16px 12px!important;gap:6px!important}
+.agent .sugg button{background:transparent!important;border:1px solid rgba(236,235,232,.22)!important;color:#d6d4d0!important;font:400 12px 'acumin-pro','Inter Tight',sans-serif!important;padding:6px 11px!important;transition:background .3s,color .3s}
+.agent .sugg button:hover{background:#ecebe8!important;color:#0c0c0d!important}
+.agent form{border-color:rgba(236,235,232,.1)!important;padding:10px 10px 10px 16px!important;align-items:center}
+.agent input{background:transparent!important;border:0!important;padding:8px 0!important;color:#ecebe8!important;font:400 14px 'acumin-pro','Inter Tight',sans-serif!important}
+.agent input::placeholder{color:#6f6d69}
+.agent form button{width:34px;height:34px;padding:0!important;border-radius:50%!important;background:#ecebe8!important;color:#0c0c0d!important;font:400 16px/1 'acumin-pro','Inter Tight',sans-serif!important;flex:none}
+.agent .note{font:400 11px 'acumin-pro','Inter Tight',sans-serif!important;color:#6f6d69!important}
+.agent.embedded{position:relative!important;inset:auto!important;right:auto!important;bottom:auto!important;width:100%!important;max-height:none!important;flex:1;min-height:0;transform:none!important;opacity:1!important;pointer-events:auto!important;box-shadow:none!important}
+.agent.embedded #agentX{display:none}
+.agent-btn{background:#111112!important;border:1px solid rgba(236,235,232,.14)!important;transition:opacity .4s}
+.agent-btn span{font-family:'acumin-pro','Inter Tight',sans-serif!important;font-weight:400!important}
+/* sidebar: neutralise legacy .side-nav styles */
+.sb .sb-nav a{display:flex!important;justify-content:flex-start!important;align-items:baseline!important;text-align:left!important;background:none!important;border:0!important;padding:8px 0!important;margin:0!important;width:auto!important;color:#8d8b87!important;font:400 15px/1.3 'acumin-pro','Inter Tight',sans-serif!important}
+.sb .sb-nav a.on,.sb .sb-nav a:hover{color:#ecebe8!important}
+.sb .sb-nav a::before,.sb .sb-nav a::after{display:none!important;content:none!important}
+.sb .sb-nav a i,.sb .sb-nav a sup,.sb .sb-nav a span{position:relative!important;inset:auto!important;float:none!important;margin-left:0!important;order:0!important}
+.sb .sb-nav a i{width:24px;flex:none;font:400 11px 'acumin-pro','Inter Tight',sans-serif!important;color:inherit;opacity:.7}
+.sb .sb-nav a sup{font-size:10px!important;top:-.5em;margin-left:3px!important}
+/* facts: smaller figures that can wrap without colliding */
+.ab-facts dt{height:auto!important;white-space:normal!important;font-size:clamp(24px,2.2vw,40px)!important;line-height:1.05!important}
+.ab-facts{column-gap:0}
+.sb .side-nav{margin-top:0!important;background:none!important;border:0!important;border-bottom:1px solid rgba(236,235,232,.1)!important;border-radius:0!important;padding:10px 0 14px!important}
+.sb .side-nav a{border:0!important}.sb .side-nav a:hover{padding-left:0!important}
+.sb .side-nav a.on span::before{display:none!important;content:none!important}
+.sx-ap-list{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important}
+.agent .msg{position:static!important;inset:auto!important;width:auto!important;height:auto!important}.agent .msg.me{align-self:flex-end!important}
+.agent .msg{aspect-ratio:auto!important;translate:none!important;right:auto!important;top:auto!important;border-radius:14px 14px 4px 14px;overflow:visible!important}.agent .msg.bot{border-radius:0!important}.agent .msg.me{width:auto!important;max-width:85%!important}
 </style>
 </head>
 <body>
@@ -1048,7 +1122,7 @@ html.sxon .chrome,html.sxon .c-copy{opacity:0;pointer-events:none;transform:tran
   </div>
   <dl class="ab-facts" data-rv>
    <div><dt>04</dt><dd>AI case studies</dd></div>
-   <div><dt>Figma <span>→</span> Code</dt><dd>I prototype what I design</dd></div>
+   <div><dt>Figma → Code</dt><dd>I prototype what I design</dd></div>
    <div><dt>India</dt><dd>Open to remote work</dd></div>
   </dl>
   <div class="sx-marq ab-marq" aria-label="Skills: Agentic AI UX, Product Design, Design Systems, Human-in-the-loop, Prototyping in code, User Research"><div aria-hidden="true"><span>Agentic AI UX ✦ Product Design ✦ Design Systems ✦ Human-in-the-loop ✦ Prototyping in code ✦ User Research ✦ Agentic AI UX ✦ Product Design ✦ Design Systems ✦ Human-in-the-loop ✦ Prototyping in code ✦ User Research ✦ </span><span>Agentic AI UX ✦ Product Design ✦ Design Systems ✦ Human-in-the-loop ✦ Prototyping in code ✦ User Research ✦ Agentic AI UX ✦ Product Design ✦ Design Systems ✦ Human-in-the-loop ✦ Prototyping in code ✦ User Research ✦ </span></div></div>
@@ -1097,6 +1171,11 @@ html.sxon .chrome,html.sxon .c-copy{opacity:0;pointer-events:none;transform:tran
   <div class="sx-small"><span>© 2026 Sijo Joseph</span><span>Designed and built by me</span><a href="#top" class="sx-ul">Back to top ↑</a></div>
  </footer>
 </div>
+<aside class="sb" aria-label="Sijo, sections and AI agent">
+ <div class="sb-me"><img src="assets/sijo.jpg" alt=""><div><b>Hi, I’m Sijo</b><span>Product, UI/UX &amp; agentic AI designer</span></div></div>
+ <nav class="sb-nav side-nav" aria-label="Sections"><a href="#about" data-s="about"><i>01</i><span>About</span></a><a href="#work" data-s="work"><i>02</i><span>Selected work</span><sup>4</sup></a><a href="#edge" data-s="edge"><i>03</i><span>Approach</span><sup>4</sup></a><a href="#contact" data-s="contact"><i>04</i><span>Contact</span></a></nav>
+ <div class="sb-agent" id="sbAgent"></div>
+</aside>
 <script>
 (()=>{const c=document.getElementById('fx'),x=c.getContext('2d');let w,h,t=0;
 const R=()=>{const d=devicePixelRatio||1;w=c.width=c.offsetWidth*d;h=c.height=c.offsetHeight*d};addEventListener('resize',R);R();
@@ -1538,6 +1617,13 @@ const pv=document.createElement('div');pv.className='sx-prev';pv.innerHTML='<i><
 addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY},{passive:true});
 rows.forEach(r=>{const h=r.querySelector('.sx-row-h');h.addEventListener('pointerenter',()=>{if(r.classList.contains('open'))return;['--c1','--c2','--c3'].forEach(k=>pv.style.setProperty(k,r.style.getPropertyValue(k)));pv.classList.add('on');act=true});h.addEventListener('pointerleave',()=>{pv.classList.remove('on');act=false});h.addEventListener('click',()=>{pv.classList.remove('on')})});
 (function f(){requestAnimationFrame(f);px+=(x-px)*.12;py+=(y-py)*.12;if(act||pv.classList.contains('on'))pv.style.left=px+'px',pv.style.top=py+'px'})();
+})();</script>
+<script>(()=>{const ag=document.getElementById('agent'),home=ag&&ag.parentNode,slot=document.getElementById('sbAgent'),btn=document.getElementById('agentBtn');if(!ag||!slot)return;
+const send=ag.querySelector('form button');if(send){send.textContent='↑';send.setAttribute('aria-label','Send')}
+const mq=matchMedia('(min-width:1200px)');let seeded=false;
+const place=()=>{if(mq.matches){if(ag.parentNode!==slot)slot.append(ag);ag.classList.add('embedded');if(!seeded&&btn){seeded=true;if(!ag.classList.contains('open')){btn.click();setTimeout(()=>{const i=document.getElementById('agentI');if(document.activeElement===i)i.blur()},450)}}}else{if(ag.parentNode!==home)home.append(ag);ag.classList.remove('embedded','open');btn&&btn.setAttribute('aria-expanded','false')}};
+place();mq.addEventListener('change',place);
+if(btn){const orig=btn.onclick;btn.onclick=e=>{if(mq.matches){setTimeout(()=>{const i=document.getElementById('agentI');i&&i.focus({preventScroll:true})},900);if(!document.documentElement.classList.contains('sxon')){window.__lenis?window.__lenis.scrollTo('#about',{offset:-20}):document.getElementById('about').scrollIntoView({behavior:'smooth'})}}else orig&&orig.call(btn,e)}}
 })();</script>
 </body>
 </html>
