@@ -1141,15 +1141,55 @@ html.sxon .chrome,html.sxon .c-copy{opacity:0;pointer-events:none;transform:tran
 .sx-sign .sg-name{display:inline-block;font:400 18vw/.82 'acumin-pro','Inter Tight',sans-serif!important;letter-spacing:-.065em!important;white-space:nowrap;color:var(--ink);margin-left:-.04em}
 .sx-sign .sg-name em{display:inline!important;opacity:1!important;transform:none!important;font:italic 400 1.06em/1 'kepler-std-display','Instrument Serif',serif;letter-spacing:-.03em;padding-right:.06em}
 @media (max-width:700px){.sx-reach{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:22px!important}.sx-links{justify-content:flex-start!important}.sx-sign .sg-cap{font-size:10px!important}}
+/* ===== v8: water hero, press-and-hold colour, sound ===== */
+.hold-btn:focus-visible,.c-round:focus-visible{outline:2px solid #ff5a1f;outline-offset:4px}
+.stage{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+.c-ghost{background:rgba(12,12,13,.35)!important;border:1px solid rgba(255,255,255,.55)!important}
+.pp{width:10px;height:12px;border:solid #fff;border-width:0 3px}
+#motionBtn[aria-pressed=true] .pp{width:0;height:0;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #fff;margin-left:3px}
+#soundBtn[aria-pressed=false] .bars i{animation:none;height:3px}#soundBtn[aria-pressed=true] .bars i{animation:eq 1s ease-in-out infinite alternate}
+#soundBtn[aria-pressed=true] .bars i:nth-child(1){height:6px}#soundBtn[aria-pressed=true] .bars i:nth-child(2){height:14px;animation-delay:.2s}#soundBtn[aria-pressed=true] .bars i:nth-child(3){height:9px;animation-delay:.4s}
+.hold-btn{position:fixed;left:50%;bottom:calc(var(--m) + 2px);translate:-50% 0;z-index:60;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border:0;background:none;color:#fff;font:400 var(--ui)/1 'acumin-pro','Inter Tight',sans-serif;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:opacity .5s}
+.hold-btn i{width:10px;height:10px;border-radius:50%;background:#ff5a1f;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+html.holding .hold-btn i{transform:scale(1.9)}
+.c-copy{display:none!important}
+html.sxon .hold-btn,html.pv-on .hold-btn,body.menu-open .hold-btn,body.paused .hold-btn{opacity:0;visibility:hidden;pointer-events:none}
+html.holding .view-work{opacity:.0;transition:opacity .5s}
+@media (max-width:780px){.hold-btn{font-size:14px;bottom:84px}.chrome{gap:8px!important}}
+@media (max-height:520px){.hold-btn{bottom:10px}}
+@media (prefers-reduced-motion:reduce){.hold-btn i,.hold-btn{transition:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liq"><feTurbulence id="liqT" type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="3"/><feDisplacementMap id="liqD" in="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div class="chrome" aria-label="Quick controls">
- <button class="c-round" id="motionBtn" aria-pressed="false" title="Pause motion"><span class="bars"><i></i><i></i><i></i></span></button>
+ <button class="c-round" id="soundBtn" type="button" aria-pressed="false" aria-label="Forest sound" title="Forest sound"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+ <button class="c-round c-ghost" id="motionBtn" type="button" aria-pressed="false" aria-label="Pause motion" title="Pause motion"><span class="pp" aria-hidden="true"></span></button>
 </div>
 <div class="c-copy" aria-hidden="true">©2026</div>
+<button class="hold-btn" id="holdBtn" type="button" aria-label="Press and hold to see the photo in colour"><i aria-hidden="true"></i>Press &amp; hold for colour</button>
 
+<script>
+// forest sound, generated live (no audio files): wind, water and a very quiet chord. Off unless the visitor turns it on.
+(()=>{const b=document.getElementById('soundBtn');if(!b)return;let C,out,wind,want=false,near=true;
+ const build=()=>{C=new (window.AudioContext||window.webkitAudioContext)();out=C.createGain();out.gain.value=0;out.connect(C.destination);
+  const len=C.sampleRate*6,buf=C.createBuffer(2,len,C.sampleRate);
+  for(let c=0;c<2;c++){const d=buf.getChannelData(c);let l=0;for(let i=0;i<len;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.2}
+   const n=C.sampleRate*.5|0;for(let i=0;i<n;i++){const k=i/n;d[len-n+i]=d[len-n+i]*(1-k)+d[i]*k}}   // crossfade so the loop has no click
+  const lfo=(f,amt,to)=>{const o=C.createOscillator(),g=C.createGain();o.frequency.value=f;g.gain.value=amt;o.connect(g).connect(to);o.start()};
+  const layer=(type,f,q,vol,rate)=>{const s=C.createBufferSource(),fl=C.createBiquadFilter(),g=C.createGain();s.buffer=buf;s.loop=true;s.loopStart=.5;s.playbackRate.value=rate;fl.type=type;fl.frequency.value=f;fl.Q.value=q;g.gain.value=vol;s.connect(fl).connect(g).connect(out);s.start();return{fl,g}};
+  wind=layer('lowpass',420,.6,.5,1);lfo(.07,170,wind.fl.frequency);lfo(.11,.14,wind.g.gain);
+  const water=layer('bandpass',1500,.8,.5,1.7);lfo(.23,500,water.fl.frequency);lfo(.31,.2,water.g.gain);
+  [110,164.81,246.94].forEach((f,i)=>{const o=C.createOscillator(),g=C.createGain();o.frequency.value=f;g.gain.value=.018;o.connect(g).connect(out);lfo(.05+i*.03,.012,g.gain);o.start()})};
+ const apply=()=>{if(!C)return;const on=want&&near&&!document.hidden;if(on)C.resume();out.gain.cancelScheduledValues(C.currentTime);out.gain.setTargetAtTime(on?.55:0,C.currentTime,on?.9:.35);
+  clearTimeout(apply.t);if(!on)apply.t=setTimeout(()=>{if(!(want&&near&&!document.hidden))C.suspend()},2500)};
+ const set=v=>{want=v;b.setAttribute('aria-pressed',v);if(v&&!C){try{build()}catch(e){want=false;b.setAttribute('aria-pressed',false);return}}apply()};
+ window.__sound={set,hold:v=>{if(C&&want)wind.fl.frequency.setTargetAtTime(v?1300:420,C.currentTime,v?1.1:.6)}};
+ b.addEventListener('click',()=>set(!want));document.addEventListener('visibilitychange',apply);
+ // the sound belongs to the forest: it fades when the hero scrolls away and returns with it
+ addEventListener('scroll',()=>{const n=scrollY<innerHeight*.7;if(n!==near){near=n;apply()}},{passive:true});
+})();
+</script>
 <div class="sprog" aria-hidden="true"><i id="sprogI"></i></div>
 <nav class="menu um" id="menu" aria-hidden="true">
  <button class="dots-btn um-close" type="button" aria-label="Close menu"><b></b><b></b></button>
@@ -1173,9 +1213,6 @@ html.sxon .chrome,html.sxon .c-copy{opacity:0;pointer-events:none;transform:tran
  <canvas class="hero-gl" id="heroGL" aria-hidden="true"></canvas>
  <a class="view-work" id="viewWork" href="#projects" data-pv-open><span class="vw-roll" data-t="View my work">View my work</span><span class="vw-arr" aria-hidden="true">↘</span></a>
  <div class="hero-grain" aria-hidden="true"></div>
- <canvas id="fx" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
- <div class="fogblur" id="fogblur"></div>
- <canvas id="fog" class="fogc"></canvas>
  <a class="meta brand logo-mark" href="#top" aria-label="Sijo Joseph, home"><img src="assets/sijo-mark.svg" alt="sijo" width="252" height="342"></a>
  <div class="meta hnav"><a href="#work">Work</a><a href="#edge">Edge</a><a href="#contact">Contact</a><button class="dots-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><b></b><b></b><span hidden>Menu</span></button></div>
  <div class="meta m2">Product Design<br>&amp; UI/UX for AI Products</div>
@@ -1245,37 +1282,6 @@ html.sxon .chrome,html.sxon .c-copy{opacity:0;pointer-events:none;transform:tran
  <nav class="sb-nav side-nav" aria-label="Sections"><a href="#about" data-s="about"><i>01</i><span>About</span></a><a href="#work" data-s="work"><i>02</i><span>Selected work</span><sup>4</sup></a><a href="#edge" data-s="edge"><i>03</i><span>Approach</span><sup>4</sup></a><a href="#contact" data-s="contact"><i>04</i><span>Contact</span></a></nav>
  <div class="sb-agent" id="sbAgent"></div>
 </aside>
-<script>
-(()=>{const c=document.getElementById('fx'),x=c.getContext('2d');let w,h,t=0;
-const R=()=>{const d=devicePixelRatio||1;w=c.width=c.offsetWidth*d;h=c.height=c.offsetHeight*d};addEventListener('resize',R);R();
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let SV=0,P=new Float32Array(0),V=P,TY=P,px=0,py=0,mx=-9999,my=-9999,tx=-9999,ty=-9999,mi=0,ti=0;
-c.parentElement.parentElement.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),dd=devicePixelRatio||1;tx=(e.clientX-r.left)*dd;ty=(e.clientY-r.top)*dd;ti=1;if(mx<-999){mx=tx;my=ty}});
-c.parentElement.parentElement.addEventListener('pointerleave',()=>ti=0);
-const blobs=document.querySelector('.blobs');
-addEventListener('pointermove',e=>{if(blobs)blobs.style.transform=`translate(${(e.clientX/innerWidth-.5)*-40}px,${(e.clientY/innerHeight-.5)*-40}px)`},{passive:true});
-function f(){x.clearRect(0,0,w,h);mx+=(tx-mx)*.08;my+=(ty-my)*.08;mi+=(ti-mi)*.05;
- {const bwl=Math.round(26*(devicePixelRatio||1)),n=Math.ceil(w/bwl)+3;if(P.length!==n){P=new Float32Array(n);V=new Float32Array(n);TY=new Float32Array(n).fill(h/2)}
-  SV+=(Math.max(-60,Math.min(60,tx-px))*mi-SV)*.2;const vx=SV;px=tx;py=ty;
-  for(let i=0;i<n;i++){const cx=(i-1)*bwl+bwl/2,dx=cx-tx,g=Math.exp(-(dx*dx)/(2*(110*(devicePixelRatio||1))**2));
-   if(g>.02&&Math.abs(vx)>.5){V[i]+=vx*g*.2;TY[i]+=(ty-TY[i])*.3}}
-  const N=new Float32Array(n);
-  for(let i=0;i<n;i++){const l=P[i-1]??P[i],r=P[i+1]??P[i];N[i]=(V[i]+(-P[i]*.022+(l+r-2*P[i])*.24))*.955}
-  for(let i=0;i<n;i++){V[i]=N[i];P[i]+=V[i];P[i]=Math.max(-60,Math.min(60,P[i]))}}
- const d=devicePixelRatio||1,R=260*d,bw=Math.round(26*d),seg=Math.round(8*d),amp=4*d;
- for(let b=-1;b*bw<w+bw;b++){const x0=b*bw;
-  for(let y=0;y<h;y+=seg){
-   const cx0=x0+bw/2,dxm=cx0-mx,dym=y-my,dist=Math.hypot(dxm,dym),inf=Math.exp(-(dist*dist)/(2*R*R))*mi;
-   const sway=Math.sin(y*.0025/d+t+b*.22)*amp+Math.sin(y*.006/d-t*.6+b*.5)*amp*.25+(P[b+1]||0)*Math.exp(-((y-(TY[b+1]||y))**2)/(2*(h*.22)**2));
-   const lum=Math.min(1,.5+.5*Math.sin(b*.28-t*.7+y*.0015/d)+Math.min(.5,Math.abs(P[b+1]||0)/(60*d)));
-   const g=x.createLinearGradient(x0+sway,0,x0+sway+bw,0);
-   g.addColorStop(0,`rgba(255,255,255,${.05+.45*lum})`);
-   g.addColorStop(.35,`rgba(255,255,255,${.12*lum})`);
-   g.addColorStop(.8,'rgba(0,0,0,0)');
-   g.addColorStop(1,`rgba(40,40,40,${.10+.12*lum})`);
-   x.fillStyle=g;x.fillRect(x0+sway,y,bw,seg+1);}}
- t+=.003;if(!still)requestAnimationFrame(f)}f()})();
-</script>
 <script>
 (()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(el.classList.contains('case')?0:(i%4)*.08)+'s';io.observe(el)});
@@ -1392,43 +1398,6 @@ window.__agentIntro=()=>{if(!started){started=true;intro()}};})();
 ['about','work','edge','contact'].forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)});})();
 </script>
 <script>
-(()=>{const hero=document.querySelector('.hero'),fb=document.getElementById('fogblur'),fc=document.getElementById('fog'),fx=fc.getContext('2d');
-const M=document.createElement('canvas'),mx=M.getContext('2d');const SC=4;let W,H,D,tex,beads=[],drips=[],last=null;
-function drop(c,x,y,r,a){ // realistic water bead
- c.save();c.globalAlpha=a;
- let g=c.createRadialGradient(x+r*.25,y+r*.35,r*.1,x,y,r);g.addColorStop(0,'rgba(255,255,255,.05)');g.addColorStop(.7,'rgba(40,50,48,.10)');g.addColorStop(1,'rgba(20,28,26,.38)');
- c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();
- g=c.createRadialGradient(x+r*.2,y+r*.45,0,x+r*.2,y+r*.45,r*.7);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');
- c.fillStyle=g;c.beginPath();c.arc(x+r*.2,y+r*.45,r*.7,0,7);c.fill();
- c.fillStyle='rgba(255,255,255,.95)';c.beginPath();c.ellipse(x-r*.35,y-r*.4,r*.28,r*.18,-.6,0,7);c.fill();
- c.restore()}
-function build(){D=devicePixelRatio||1;W=fc.width=hero.offsetWidth*D;H=fc.height=hero.offsetHeight*D;M.width=Math.ceil(W/D/SC);M.height=Math.ceil(H/D/SC);
- mx.fillStyle='#fff';mx.fillRect(0,0,M.width,M.height);
- tex=document.createElement('canvas');tex.width=W;tex.height=H;const t=tex.getContext('2d');
- t.fillStyle='rgba(26,28,32,.5)';t.fillRect(0,0,W,H);
- // a few medium beads scattered in the fog
- beads=[];drips=[]}
-build();addEventListener('resize',build);
-hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top,x=cx/SC,y=cy/SC,BR=34;
- mx.globalCompositeOperation='destination-out';mx.lineCap='round';mx.lineJoin='round';
- const p=last||{x,y,cx,cy};mx.strokeStyle='rgba(0,0,0,.92)';mx.lineWidth=BR/SC*1.6;mx.beginPath();mx.moveTo(p.x,p.y);mx.lineTo(x,y);mx.stroke();
- mx.globalCompositeOperation='source-over';
- const dist=Math.hypot(cx-p.cx,cy-p.cy);
-for(let i=0;i<0;i++){const k=Math.random(),bx=p.cx+(cx-p.cx)*k,by=p.cy+(cy-p.cy)*k,a=Math.random()*6.28,rr=BR*(.55+Math.random()*.5);
-  beads.push({x:(bx+Math.cos(a)*rr)*D,y:(by+Math.sin(a)*rr)*D,r:(Math.random()**2*3.2+1)*D,life:1})}
- if(Math.random()<.05&&drips.length<24)drips.push({x:cx*D,y:(cy+BR*.6)*D,v:(.25+Math.random()*.5)*D,len:0,max:(80+Math.random()*220)*D,r:(2.2+Math.random()*1.6)*D,life:1});
- last={x,y,cx,cy}});
-hero.addEventListener('pointerleave',()=>last=null);
-let k=0;function loop(){mx.globalCompositeOperation='source-over';mx.fillStyle='rgba(255,255,255,.0045)';mx.fillRect(0,0,M.width,M.height);
- // drips clear a thin trail as they run
- mx.globalCompositeOperation='destination-out';mx.strokeStyle='rgba(0,0,0,.85)';mx.lineCap='round';
- drips.forEach(d=>{if(d.len<d.max){const y0=d.y+d.len;d.len+=d.v*(1+Math.random()*.6);d.x+=(Math.random()-.5)*.4*D;mx.lineWidth=d.r*1.3/D/SC;mx.beginPath();mx.moveTo(d.x/D/SC,y0/D/SC);mx.lineTo(d.x/D/SC,(d.y+d.len)/D/SC);mx.stroke()}else d.life-=.0025});
- mx.globalCompositeOperation='source-over';drips=drips.filter(d=>d.life>0);
- if(!tex.width||!tex.height||!M.width||!M.height)return;fx.globalCompositeOperation='source-over';fx.clearRect(0,0,W,H);fx.drawImage(tex,0,0);fx.globalCompositeOperation='destination-in';fx.drawImage(M,0,0,W,H);fx.globalCompositeOperation='source-over';
- if(++k%4===0){const u='url('+M.toDataURL()+')';fb.style.webkitMaskImage=u;fb.style.maskImage=u}
- requestAnimationFrame(loop)}loop();})();
-</script>
-<script>
 (()=>{const set=()=>document.documentElement.style.setProperty('--sp',(scrollY/Math.max(1,document.body.scrollHeight-innerHeight)).toFixed(3));addEventListener('scroll',set,{passive:true});set();
 document.querySelectorAll('.cs,.ap-card,.ap-stats div').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');
  const a=el.querySelector('.art');if(a){const q=a.getBoundingClientRect();a.style.setProperty('--mx',(e.clientX-q.left)+'px');a.style.setProperty('--my',(e.clientY-q.top)+'px')}}));})();
@@ -1436,7 +1405,7 @@ document.querySelectorAll('.cs,.ap-card,.ap-stats div').forEach(el=>el.addEventL
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 // liquid gradient (WebGL)
-(()=>{const c=document.getElementById('liquid'),gl=c.getContext('webgl',{premultipliedAlpha:false,antialias:false});if(!gl)return;
+(()=>{const c=document.getElementById('liquid');if(!c||getComputedStyle(c).display==='none')return;const gl=c.getContext('webgl',{premultipliedAlpha:false,antialias:false});if(!gl)return;
 const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const fs=`precision highp float;uniform vec2 r;uniform float t;uniform vec2 m;uniform float s;uniform vec3 k;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -1566,7 +1535,7 @@ void main(){vec2 c=texture2D(F,v).rg-.5;
  vec2 d=(v-mp)*vec2(asp,1.);float g=exp(-dot(d,d)*16.)*on*.5;
  vel+=mv*g;vel=clamp(vel,-.5,.5);
  gl_FragColor=vec4(vel+.5,0.,1.);}`;
-const fs=`precision highp float;varying vec2 v;uniform sampler2D T;uniform sampler2D X;uniform sampler2D F;uniform vec2 R,I,M,MP,SM;uniform float t,A,S,SP;uniform vec3 CO;uniform vec4 PD;
+const fs=`precision highp float;varying vec2 v;uniform sampler2D T;uniform sampler2D X;uniform sampler2D F;uniform vec2 R,I,M,MP,SM;uniform float t,A,S,SP;uniform vec3 CO;uniform vec4 PD;uniform float HD,WL;uniform vec3 RP;uniform vec2 HP;
 vec2 sc(){float ra=R.x/R.y,ia=I.x/I.y;return ra>ia?vec2(1.,ia/ra):vec2(ra/ia,1.);}
 vec2 cover(vec2 u){return (u-.5)*sc()*CO.x+.5+CO.yz;} // portrait photo: frame the band with the figure + fence
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
@@ -1576,9 +1545,12 @@ float depthAt(vec2 iu){
  d+=.18*smoothstep(.36,.22,iu.y)*smoothstep(.15,.3,iu.y); // fence wall sits in front of the trees
  vec2 pc=(iu-PD.xy)/PD.zw;float person=smoothstep(1.,.55,length(pc));
  return clamp(max(d,.95*person),0.,1.);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+// drifting dust: one soft speck per grid cell, only some cells lit
+float dust(vec2 p,float s){vec2 g=p*s+vec2(t*.05,t*-.09),i=floor(g),f=fract(g)-.5;float k=h(i);vec2 o=(vec2(h(i+3.1),h(i+7.7))-.5)*.7+vec2(sin(t*.4+k*6.),cos(t*.3+k*9.))*.08;return step(.86,k)*smoothstep(.05,.0,length(f-o))*(.5+.5*sin(t*.8+k*30.));}
 void main(){vec2 m=M-.5;
  vec2 vel=texture2D(F,v).rg-.5;float e=length(vel);
- float z=1.+(1.-A)*.22+S*.18;vec2 vz=(v-.5)/z+.5;
+ float z=1.+(1.-A)*.22+S*.18+HD*.05;vec2 vz=(v-.5)/z+.5;
  vec2 dr=vec2(sin(t*.23),cos(t*.17))*.008;
  vec2 cam=m*.11+dr;                                     // camera offset
  // parallax occlusion-lite: iterate to find the depth at the displaced point
@@ -1589,16 +1561,35 @@ void main(){vec2 m=M-.5;
  // depth parallax (near moves more than far) + push along fluid direction, scaled by strength
  float dpt=depthAt(cover(u));u+=cam*(dpt-.45)*.045;
  u-=(e>.002?normalize(vel):vec2(0.))*smoothstep(.0,.2,e)*.006;
+ // flooded road: everything below the waterline is the photo mirrored, then bent by ripples
+ vec2 iu=cover(u);float wd=WL-iu.y;                    // depth below the waterline
+ float wm=smoothstep(-.002,.010,wd+(ns(vec2(iu.x*34.,2.))-.5)*.008);
+ if(wd>-.01){float d=max(wd,0.),pz=1./(d+.07);          // perspective: ripples bunch up towards the shore
+  vec2 wp=vec2((iu.x-.5)*pz*3.2,pz*2.2);
+  float n1=ns(wp*vec2(1.6,5.)+vec2(t*.16,t*.9))-.5,n2=ns(wp*vec2(4.,11.)+vec2(-t*.3,t*1.5))-.5;
+  vec2 rp=(v-RP.xy)*vec2(R.x/R.y,2.8);float rd=length(rp);  // ring from the last press
+  float ring=sin(rd*70.-RP.z*11.)*exp(-abs(rd-RP.z*.32)*11.)*exp(-RP.z*1.1);
+  float am=smoothstep(0.,.10,d);
+  vec2 bend=vec2(n1*.020+n2*.008,n1*.030+n2*.012)*(.25+am)+vec2(ring*.010,ring*.016)-vel*vec2(.10,.16);
+  vec2 ref=vec2(iu.x,WL+d*1.5)+bend;ref.y=max(ref.y,WL+.001);
+  iu=mix(iu,ref,step(.0,wd));}
  // soft depth-of-field: sharp centre, dreamy edges
- float bz=smoothstep(.25,.85,length((v-.5)*vec2(1.25,1.)))*.006;vec3 col=vec3(0.);
- for(int i=0;i<8;i++){float an=float(i)*.785+t*.0;col+=texture2D(T,cover(u+vec2(cos(an),sin(an))*bz)).rgb;}col/=8.;
- vec3 hi=texture2D(T,cover(u+vec2(.004,.003))).rgb+texture2D(T,cover(u-vec2(.004,.003))).rgb;float l=dot(col,vec3(.299,.587,.114));
+ float jt=h(v*R)*.785;float bz=smoothstep(.25,.85,length((v-.5)*vec2(1.25,1.)))*.006+wm*.0016;vec3 col=vec3(0.);
+ for(int i=0;i<8;i++){float an=float(i)*.785+jt;col+=texture2D(T,iu+vec2(cos(an),sin(an))*bz*(.55+.45*mod(float(i),2.))).rgb;}col/=8.;
+ vec3 full=col;vec3 hi=texture2D(T,iu+vec2(.004,.003)).rgb+texture2D(T,iu-vec2(.004,.003)).rgb;float l=dot(col,vec3(.299,.587,.114));
  col=vec3(l)*.64+.02;float hl=dot(hi*.5,vec3(.33));col+=smoothstep(.6,1.,hl)*.07; // soft bloom haze
  col=mix(col,vec3(.42),(1.-dpt)*.14);                  // atmospheric haze on far planes
+ // press and hold: the photo's real colour opens out from the pointer
+ float hr=length((v-HP)*vec2(R.x/R.y,1.))+(ns(v*7.+t*.25)-.5)*.16;
+ float hm=smoothstep(0.,.28,HD*2.5-.28-hr)*step(.001,HD);
+ col=mix(col,full*.80+.015,hm);
+ col+=vec3(1.,.55,.3)*smoothstep(.16,0.,abs(HD*2.5-.42-hr))*.10*HD*(1.-HD);
+ col=mix(col,col*1.12+vec3(.012,.015,.018),wm);         // water drinks a little light
+ col+=(dust(v*vec2(R.x/R.y,1.),7.)*.22+dust(v*vec2(R.x/R.y,1.)+9.,12.)*.13)*(1.-wm);
  col+=smoothstep(.02,.25,e)*.03;                       // ~3% glow where the fluid is strong
  col*=smoothstep(0.,.6,A)*(1.-S*.55);
  float vig=smoothstep(1.15,.25,length((v-.5)*vec2(1.3,1.)));col*=mix(.35,1.,vig);
- col*=mix(1.,.0,smoothstep(.35,.0,v.y)*.85);
+ col*=mix(1.,.0,smoothstep(.22,.0,v.y)*.38);
  // headline: floats nearest to camera, wobbles near the cursor, reveals left->right after Enter
  vec2 q=(v-.5)/(1.+S*.35)+.5; // text sampled 1:1 (no parallax resample) so it stays pixel-crisp like real typeq.y-=(1.-A)*.05+S*.12;
  vec2 dm=(v-MP)*vec2(R.x/R.y,1.);float near=exp(-dot(dm,dm)*14.);
@@ -1632,9 +1623,9 @@ const fb=[0,1].map(()=>{const t=texInit(SW,SH,fill);const f=gl.createFramebuffer
 let cur=0;
 const photo=texInit(1,1,new Uint8Array([10,10,10,255]));let iw=1440,ih=960;
 // hero photos: framing (scale, offset x, offset y) and figure position (x, y, half-width, half-height) per photo
-const BGS=[{src:'assets/hero-forest-wide.jpg?v=1',co:[1,0,0],pd:[.5,.23,.03,.11]}];
+const BGS=[{src:'assets/hero-forest-wide.jpg?v=1',co:[1,0,-.12],pd:[.497,.24,.03,.115],wl:.128}];
 let bgi=0;
-const loadBg=(i,cb)=>{const im=new Image();im.onload=()=>{iw=im.width;ih=im.height;gl.bindTexture(gl.TEXTURE_2D,photo);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);bgi=i;cb&&cb()};im.src=BGS[i].src};
+const loadBg=(i,cb)=>{const im=new Image();im.onload=()=>{iw=im.width;ih=im.height;gl.bindTexture(gl.TEXTURE_2D,photo);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);bgi=i;window.__heroReady=1;cb&&cb()};im.onerror=()=>window.__heroReady=1;im.src=BGS[i].src};
 loadBg(bgi);
 window.__nextBg=()=>{const n=(bgi+1)%BGS.length;cv.style.transition='opacity .35s';cv.style.opacity=0;setTimeout(()=>loadBg(n,()=>{cv.style.opacity=1;try{localStorage.setItem('heroBg',n)}catch(e){}const b=document.getElementById('bgBtn');if(b)b.querySelector('b').textContent=String(n+1).padStart(2,'0')}),350);return n};
 window.__bgCount=BGS.length;window.__bgIndex=()=>bgi;
@@ -1642,8 +1633,8 @@ const xt=texInit(1,1,new Uint8Array(4));const xc=document.createElement('canvas'
 const size=()=>{const d=Math.min(devicePixelRatio,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d};size();
 const drawText=()=>{xc.width=cv.width;xc.height=cv.height;const W=xc.width,H=xc.height,d=W/cv.clientWidth;xg.clearRect(0,0,W,H);xg.fillStyle='#fff';xg.textAlign='center';xg.textBaseline='alphabetic';
   // unseen-style stack: small upright label, italic display serif, big regular grotesk (tight tracking, overlapping lines)
-  const sh=cv.clientHeight<520,fs=Math.min(W*(cv.clientWidth<700?.14:.085),H*(sh?.2:.17));const cy=H*(sh?.47:.53);
-  xg.font=`400 ${Math.round(Math.min(15,cv.clientWidth/80)*d)}px "acumin-pro", "Inter Tight", sans-serif`;xg.letterSpacing=`${(-.01*15*d).toFixed(2)}px`;xg.fillText('PRODUCT, UI/UX & AGENTIC AI DESIGNER',W/2,cy-fs*.95);
+  const sh=cv.clientHeight<520,fs=Math.min(W*(cv.clientWidth<700?.14:.085),H*(sh?.2:.17));const cy=H*(sh?.38:.42);
+  xg.font=`400 ${Math.round(Math.min(15,Math.max(11,cv.clientWidth/80))*d)}px "acumin-pro", "Inter Tight", sans-serif`;xg.letterSpacing=`${(-.01*15*d).toFixed(2)}px`;xg.fillText('PRODUCT, UI/UX & AGENTIC AI DESIGNER',W/2,cy-fs*.95);
   // one line: italic display serif + tight regular grotesk on a shared baseline
   const fA=`italic 400 ${Math.round(fs*1.06)}px "kepler-std-display", "Instrument Serif", serif`,lsA=-fs*.03,fB=`400 ${Math.round(fs)}px "acumin-pro", "Inter Tight", sans-serif`,lsB=-fs*.06,gap=fs*.2;
   xg.textAlign='left';xg.font=fA;xg.letterSpacing=`${lsA.toFixed(1)}px`;const mA=xg.measureText('Sijo'),wA=mA.width;
@@ -1655,20 +1646,33 @@ const drawText=()=>{xc.width=cv.width;xc.height=cv.height;const W=xc.width,H=xc.
   xg.textAlign='center';
   xg.letterSpacing='0px';
   gl.bindTexture(gl.TEXTURE_2D,xt);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,xc)};
-const vwb=document.getElementById('viewWork');const placeVW=()=>{if(!vwb)return;const w=cv.clientWidth,h=cv.clientHeight,sh=h<520,f=Math.min(w*(w<700?.14:.085),h*(sh?.2:.17));vwb.style.top=(h*(sh?.47:.53)+f*.3)+'px';vwb.classList.add('on')};addEventListener('resize',placeVW);placeVW();
+const vwb=document.getElementById('viewWork');const placeVW=()=>{if(!vwb)return;const w=cv.clientWidth,h=cv.clientHeight,sh=h<520,f=Math.min(w*(w<700?.14:.085),h*(sh?.2:.17));vwb.style.top=(h*(sh?.38:.42)+f*.3)+'px';vwb.classList.add('on')};addEventListener('resize',placeVW);placeVW();
 Promise.all([document.fonts.load('400 40px "acumin-pro"'),document.fonts.load('italic 400 40px "kepler-std-display"'),document.fonts.load('400 40px "Inter Tight"'),document.fonts.load('italic 40px "Instrument Serif"')]).finally(()=>{drawText();placeVW()});
 addEventListener('resize',()=>{size();drawText()});
 let spd=0,gm=[.5,.5],m=[.5,.5],sm=[.5,.5],mp=[.5,.5],pm=null,mv=[0,0],on=0;
 const st=document.getElementById('stage');
 addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();if(e.clientY>b.bottom)return;m=[(e.clientX-b.left)/b.width,1-(e.clientY-b.top)/b.height]});
 st.addEventListener('pointerleave',()=>{m=[.5,.5];pm=null});
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// press and hold: colour in, let go: back to black and white
+let hd=0,hdT=0,hp=[.5,.4],ring=[.5,.15,9],ringAt=-9;
+const drop=()=>{ring=[hp[0],Math.min(hp[1],.17)];ringAt=performance.now()};
+const press=(x,y)=>{hp=[x,y];hdT=1;drop();document.documentElement.classList.add('holding');window.__sound&&window.__sound.hold(1)};
+const letGo=()=>{if(!hdT)return;hdT=0;document.documentElement.classList.remove('holding');if(hd>.5)document.documentElement.classList.add('held');window.__sound&&window.__sound.hold(0)};
+st.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('a,button'))return;const b=cv.getBoundingClientRect();press((e.clientX-b.left)/b.width,1-(e.clientY-b.top)/b.height)});
+['pointerup','pointercancel','blur'].forEach(n=>addEventListener(n,letGo));
+st.addEventListener('contextmenu',e=>{if(hdT)e.preventDefault()});
+const hb=document.getElementById('holdBtn');if(hb){hb.addEventListener('pointerdown',e=>{if(!e.button)press(.5,.3)});hb.addEventListener('contextmenu',e=>e.preventDefault());
+ hb.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();press(.5,.3)}});hb.addEventListener('keyup',letGo);hb.addEventListener('blur',letGo)}
 let vis=true;new IntersectionObserver(([en])=>vis=en.isIntersecting).observe(cv);
 const t0=performance.now();
-(function f(){requestAnimationFrame(f);if(!vis||document.body.classList.contains('paused'))return;
+(function f(){requestAnimationFrame(f);if(!vis||document.body.classList.contains('paused')||document.body.classList.contains('loading'))return;
  // smoothed brush (lags behind the real cursor, like unseen)
  const nx=mp[0]+(m[0]-mp[0])*.12,ny=mp[1]+(m[1]-mp[1])*.35;
  if(pm){mv=[(nx-pm[0])*4,(ny-pm[1])*4];const sp=Math.hypot(mv[0],mv[1]);if(sp>.12){mv=[mv[0]/sp*.12,mv[1]/sp*.12]}on=sp>.0005?1:0}pm=[nx,ny];mp=[nx,ny];
  spd=Math.min(1,Math.max(Math.hypot(mv[0],mv[1])*9*on,spd*.78));sm[0]+=(m[0]-sm[0])*.03;sm[1]+=(m[1]-sm[1])*.03;gm[0]+=(m[0]-gm[0])*.08;gm[1]+=(m[1]-gm[1])*.08;
+ hd+=(hdT-hd)*(calm?.2:hdT?.022:.05);if(hd<.001&&!hdT)hd=0;if(hdT&&!calm&&performance.now()-ringAt>1300)drop();
+ if(calm){on=0;sm=[.5,.5]}
  // sim step
  gl.useProgram(ps);gl.bindFramebuffer(gl.FRAMEBUFFER,fb[1-cur].f);gl.viewport(0,0,SW,SH);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,fb[cur].t);gl.uniform1i(U(ps,'F'),0);
@@ -1679,7 +1683,7 @@ const t0=performance.now();
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,photo);gl.uniform1i(U(pr,'T'),0);
  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,xt);gl.uniform1i(U(pr,'X'),1);
  gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,fb[cur].t);gl.uniform1i(U(pr,'F'),2);gl.activeTexture(gl.TEXTURE0);
- gl.uniform2f(U(pr,'R'),cv.width,cv.height);gl.uniform2f(U(pr,'I'),iw,ih);gl.uniform2f(U(pr,'M'),sm[0],sm[1]);gl.uniform2f(U(pr,'MP'),mp[0],mp[1]);gl.uniform2f(U(pr,'SM'),gm[0],gm[1]);const T=(performance.now()-t0)/1000;gl.uniform1f(U(pr,'t'),T);gl.uniform1f(U(pr,'SP'),spd);gl.uniform3fv(U(pr,'CO'),BGS[bgi].co);gl.uniform4fv(U(pr,'PD'),BGS[bgi].pd);if(window.__introAt==null&&!document.body.classList.contains('loading'))window.__introAt=performance.now();const a=window.__introAt==null?0:Math.min(1,(performance.now()-window.__introAt)/1400);gl.uniform1f(U(pr,'A'),1-Math.pow(1-a,3));gl.uniform1f(U(pr,'S'),Math.min(1,Math.max(0,scrollY/innerHeight)));
+ gl.uniform2f(U(pr,'R'),cv.width,cv.height);gl.uniform2f(U(pr,'I'),iw,ih);gl.uniform2f(U(pr,'M'),sm[0],sm[1]);gl.uniform2f(U(pr,'MP'),mp[0],mp[1]);gl.uniform2f(U(pr,'SM'),gm[0],gm[1]);const T=calm?4:(performance.now()-t0)/1000;gl.uniform1f(U(pr,'HD'),hd);gl.uniform1f(U(pr,'WL'),BGS[bgi].wl);gl.uniform2f(U(pr,'HP'),hp[0],hp[1]);gl.uniform3f(U(pr,'RP'),ring[0],ring[1],calm?9:Math.min(9,(performance.now()-ringAt)/1000));gl.uniform1f(U(pr,'t'),T);gl.uniform1f(U(pr,'SP'),spd);gl.uniform3fv(U(pr,'CO'),BGS[bgi].co);gl.uniform4fv(U(pr,'PD'),BGS[bgi].pd);if(window.__introAt==null&&!document.body.classList.contains('loading'))window.__introAt=performance.now();const a=window.__introAt==null?0:Math.min(1,(performance.now()-window.__introAt)/1400);gl.uniform1f(U(pr,'A'),1-Math.pow(1-a,3));gl.uniform1f(U(pr,'S'),Math.min(1,Math.max(0,scrollY/innerHeight)));
  gl.drawArrays(gl.TRIANGLE_STRIP,0,4)})();
 })();
 </script>
